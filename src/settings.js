@@ -5,7 +5,7 @@ const KEY = 'doumouni.settings';
 /** Numéro de version affiché (Moi, Paramètres) : permet de vérifier que le téléphone a la dernière version. */
 /** Adresse courriel de contact affichée dans « Nous contacter » (pas de numéro de téléphone). */
 export const CONTACT_EMAIL = 'contact@doumouni.app';
-export const VERSION = '7.5';
+export const VERSION = '7.6';
 const reduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 export const DEFAULTS = {
   theme: 'auto', // 'auto' | 'light' | 'dark'
@@ -40,7 +40,7 @@ export function applySettings() {
   html.dataset.text = cur.text;
   html.classList.toggle('calm', !!cur.calm);
   const dark = cur.theme === 'dark' || (cur.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#14110e' : '#b83b1b');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#161412' : '#f4f1ec');
 }
 
 /** Les vidéos du fil peuvent-elles se lancer seules ? (réglage + réseau quand le téléphone l'indique) */

@@ -1529,3 +1529,57 @@ a, button, .chip, .sh-row-b, .me-row { touch-action: manipulation; }
 .cv-big { font-size: 1.6rem; }
 .cv > select { width: 100%; }
 .cv select { width: 100%; } .cv .cv-in select { width: auto; }
+
+/* ===== Couleurs plus douces et plus reposantes (v7.6) ===== */
+:root {
+  --bg: #f4f1ec; --card: #fffdfa; --ink: #2f2924; --muted: #7d7268; --line: #e6dfd5;
+  --accent: #a85a3c; --accent-ink: #ffffff; --accent-soft: #f3e5dc;
+  --ok: #3f7a5a; --ok-soft: #e3efe6; --bad: #b0463c; --bad-soft: #f7e3df;
+  --warn: #8a6420; --warn-soft: #f6ecd9; --gold: #b58a3a; --sponsor: #6a5fa8; --sponsor-soft: #ece9f6;
+  --c-fresh: #5b9a76; --c-dairy: #6a8fc4; --c-bakery: #c29556; --c-meat: #c26e60; --c-pantry: #a5805a; --c-drinks: #5a9ea8; --c-home: #8d7dc0;
+  --eat-blue: #6a93d0; --eat-blue-bg: #e3ebf6; --eat-blue-ink: #36598c;
+  --eat-green: #5fae80; --eat-green-bg: #e2efe6; --eat-green-ink: #356b4a;
+  --heart: #d9577a;
+  --shadow: 0 1px 2px rgba(40, 28, 18, .05), 0 6px 16px rgba(40, 28, 18, .05);
+}
+:root[data-theme="dark"] {
+  --bg: #161412; --card: #201d1a; --ink: #ece5dc; --muted: #a59a8e; --line: #34302b;
+  --accent: #d9967a; --accent-ink: #1e140f; --accent-soft: #3a2a22;
+  --ok: #8cc7a2; --ok-soft: #1c2f24; --bad: #e89a90; --bad-soft: #3a211e;
+  --warn: #d8b070; --warn-soft: #33291a; --gold: #d1ac68; --sponsor: #b3a9e6; --sponsor-soft: #2a2740;
+  --eat-blue: #7fa3d8; --eat-blue-bg: #1d2a3d; --eat-blue-ink: #a9c2e6;
+  --eat-green: #74b892; --eat-green-bg: #1c2f24; --eat-green-ink: #9fcfb0;
+  --heart: #e9849c;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161412; --card: #201d1a; --ink: #ece5dc; --muted: #a59a8e; --line: #34302b;
+    --accent: #d9967a; --accent-ink: #1e140f; --accent-soft: #3a2a22;
+    --ok: #8cc7a2; --ok-soft: #1c2f24; --bad: #e89a90; --bad-soft: #3a211e;
+    --warn: #d8b070; --warn-soft: #33291a; --gold: #d1ac68; --sponsor: #b3a9e6; --sponsor-soft: #2a2740;
+    --eat-blue: #7fa3d8; --eat-blue-bg: #1d2a3d; --eat-blue-ink: #a9c2e6;
+    --eat-green: #74b892; --eat-green-bg: #1c2f24; --eat-green-ink: #9fcfb0;
+    --heart: #e9849c;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.28);
+  }
+}
+.btn:not(.ghost):not(.soft):not(.danger) { box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 14%, transparent); }
+.ico.fav-on, .sb.on .ico, .cm-like.on .ico, .burst .ico, .rcard .fav .ico.fav-on, .rv-gi .ico { color: var(--heart); }
+.sh-aisle[data-a="fresh"] { --c: var(--c-fresh); } .sh-aisle[data-a="dairy"] { --c: var(--c-dairy); } .sh-aisle[data-a="bakery"] { --c: var(--c-bakery); }
+.sh-aisle[data-a="meat"] { --c: var(--c-meat); } .sh-aisle[data-a="pantry"] { --c: var(--c-pantry); } .sh-aisle[data-a="drinks"] { --c: var(--c-drinks); } .sh-aisle[data-a="home"] { --c: var(--c-home); }
+.me-cover { background:
+  radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+  radial-gradient(120% 140% at 90% 10%, color-mix(in srgb, var(--c-fresh) 18%, transparent), transparent 65%),
+  var(--accent-soft); }
+/* Restaurants en bleu doux, cuisine maison en vert doux */
+.badge.resto-b.eat-restaurant, .badge.resto-b.eat-fastfood, :root .badge.resto-b.eat-restaurant, :root .badge.resto-b.eat-fastfood { background: var(--eat-blue-bg) !important; color: var(--eat-blue-ink) !important; }
+.badge.resto-b.eat-homecook, .badge.eat-homecook, .hc-note { background: var(--eat-green-bg) !important; color: var(--eat-green-ink) !important; }
+.rv-meta.eat-restaurant::before, .rv-meta.eat-fastfood::before { background: var(--eat-blue); }
+.rv-meta.eat-homecook::before { background: var(--eat-green); }
+.card.resto { border-color: color-mix(in srgb, var(--eat-blue) 40%, var(--line)); }
+.card.resto.hc-card, .hc-card { border-color: color-mix(in srgb, var(--eat-green) 45%, var(--line)); }
+.card.resto .resto-ic { background: var(--eat-blue-bg); }
+.card.resto.hc-card .resto-ic { background: var(--eat-green-bg); }
+.dot { background: #e38b84; } .dot.on { background: var(--eat-green); }
+.onb .onb-lang { flex-wrap: wrap; overflow: visible; margin: 0; padding: 2px 0 6px; justify-content: center; }
