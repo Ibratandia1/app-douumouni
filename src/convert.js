@@ -6,7 +6,7 @@ import { icon } from './icons.js';
 // Unités de poids en grammes
 const WEIGHT = [['g', 'g', 1], ['kg', 'kg', 1000], ['oz', 'oz', 28.3495], ['lb', 'lb (livre)', 453.592]];
 // Unités de volume en millilitres (tasse de 250 ml, comme au Canada et en Afrique de l'Ouest)
-const VOLUME = [['ml', 'ml', 1], ['cl', 'cl', 10], ['l', 'l', 1000], ['cc', 'c. à café', 5], ['cs', 'c. à soupe', 15], ['tasse', 'tasse (250 ml)', 250], ['floz', 'fl oz', 29.5735]];
+const VOLUME = [['ml', 'ml', 1], ['l', 'l', 1000], ['cc', 'c. à café', 5], ['cs', 'c. à soupe', 15], ['tasse', 'tasse (250 ml)', 250]];
 // Poids d'une tasse de 250 ml, en grammes (valeurs moyennes)
 const CUP = [
   ['farine', 'Farine', 130], ['sucre', 'Sucre', 210], ['glace', 'Sucre glace', 130], ['cassonade', 'Cassonade', 220],
@@ -14,7 +14,7 @@ const CUP = [
   ['beurre', 'Beurre', 230], ['huile', 'Huile', 230], ['lait', 'Lait', 255], ['eau', 'Eau', 250], ['miel', 'Miel', 350], ['sel', 'Sel fin', 300],
 ];
 // Repères pour le four
-const OVEN = [['Doux', 150, 300, '5'], ['Moyen', 180, 350, '6'], ['Chaud', 200, 400, '7'], ['Très chaud', 220, 425, '7-8'], ['Maximum', 240, 475, '8']];
+const OVEN = [['Doux', 150, 300], ['Moyen', 180, 350], ['Chaud', 200, 400], ['Très chaud', 220, 425], ['Maximum', 240, 475]];
 
 const num = (n) => new Intl.NumberFormat(lang(), { maximumFractionDigits: n < 10 ? 2 : n < 100 ? 1 : 0 }).format(n);
 const read = (el) => parseFloat(String(el.value).replace(',', '.'));
@@ -28,8 +28,8 @@ export function convertPage() {
     <div class="card set stack cv">
       <div class="cv-in"><input id="cvT" type="text" inputmode="decimal" value="180" aria-label="Température"><select id="cvTu" aria-label="Unité"><option value="c">°C</option><option value="f">°F</option></select></div>
       <div class="cv-out" id="cvTo" aria-live="polite"></div>
-      <table class="cv-tab small"><thead><tr><th>Four</th><th>°C</th><th>°F</th><th>Th.</th></tr></thead>
-        <tbody>${OVEN.map(([n, c, f, th]) => `<tr><td>${n}</td><td>${c}</td><td>${f}</td><td>${th}</td></tr>`).join('')}</tbody></table>
+      <table class="cv-tab small"><thead><tr><th>Four</th><th>°C</th><th>°F</th></tr></thead>
+        <tbody>${OVEN.map(([n, c, f]) => `<tr><td>${n}</td><td>${c}</td><td>${f}</td></tr>`).join('')}</tbody></table>
     </div>
     ${head('basket', 'Poids')}
     <div class="card set stack cv">
@@ -44,7 +44,7 @@ export function convertPage() {
     ${head('plate', 'Tasses et cuillères en grammes')}
     <div class="card set stack cv">
       <select id="cvI" aria-label="Ingrédient">${opts(CUP, 'farine')}</select>
-      <div class="cv-in"><input id="cvC" type="text" inputmode="decimal" value="1" aria-label="Quantité"><select id="cvCu" aria-label="Unité">${opts(VOLUME.filter(([v]) => ['tasse', 'cs', 'cc', 'ml'].includes(v)), 'tasse')}</select></div>
+      <div class="cv-in"><input id="cvC" type="text" inputmode="decimal" value="1" aria-label="Quantité"><select id="cvCu" aria-label="Unité">${opts(VOLUME.filter(([v]) => ['tasse', 'cs', 'cc'].includes(v)), 'tasse')}</select></div>
       <div class="cv-out" id="cvCo" aria-live="polite"></div>
       <p class="small muted" style="margin:0">Valeurs moyennes : le poids réel change un peu selon la façon de remplir la tasse.</p>
     </div>`;
