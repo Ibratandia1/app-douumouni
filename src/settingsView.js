@@ -2,7 +2,7 @@
 // Préférences · Interactions et visibilité · Compte et activité · Assistance et informations.
 // + pages Conditions d'utilisation et Confidentialité.
 import * as S from './store.js';
-import { lang, setLang, loc, t } from './i18n.js';
+import { lang, setLang, loc, t, langChoices, LANGS } from './i18n.js';
 import { settings, setSetting } from './settings.js';
 import { DIETS, ALLERGENS } from './diet.js';
 import { esc, $, toast, modal, closeModal, back, resetHints, fmtTime } from './ui.js';
@@ -12,6 +12,7 @@ import { go, rerender, screenToday } from './app.js';
 import { avatar } from './illus.js';
 import { reportSheet, replayHints } from './help.js';
 import { KINDS } from './inbox.js';
+import { convertPage, bindConvert } from './convert.js';
 
 import { VERSION, CONTACT_EMAIL } from './settings.js';
 export { VERSION };
@@ -35,16 +36,18 @@ const ZONES = [
   { id: 'videos', group: 'Application', ic: 'film', title: 'Vidéos', desc: 'Lecture automatique, son' },
   { id: 'notifications', group: 'Application', ic: 'bell', title: 'Notifications', desc: 'Ce que tu veux recevoir' },
   { id: 'data', group: 'Application', ic: 'disk', title: 'Mes données', desc: 'Activité, historique, stockage' },
+  { id: 'convert', group: 'Outils de cuisine', ic: 'cup', title: 'Convertisseur', desc: 'Grammes, volumes, °C et °F' },
   { id: 'aide', group: 'Aide', ic: 'info', title: 'Aide et informations', desc: 'Aide, signaler un problème, conditions' },
 ];
 // Anciennes adresses (liens déjà partagés, aide) → nouvelle partie
 const ALIAS = { preferences: 'display', interactions: 'privacy' };
 
 // Couleur de chaque zone (pastille de l'icône)
-const ZC = { parental: 'var(--c-bakery)', compte: 'var(--c-fresh)', stats: 'var(--c-dairy)', privacy: 'var(--c-home)', messages: 'var(--c-drinks)', blocked: 'var(--c-meat)', food: 'var(--c-fresh)', display: 'var(--accent)', videos: 'var(--c-dairy)', notifications: 'var(--gold)', data: 'var(--c-pantry)', aide: 'var(--gold)' };
+const ZC = { parental: 'var(--c-bakery)', compte: 'var(--c-fresh)', stats: 'var(--c-dairy)', privacy: 'var(--c-home)', messages: 'var(--c-drinks)', blocked: 'var(--c-meat)', food: 'var(--c-fresh)', display: 'var(--accent)', videos: 'var(--c-dairy)', notifications: 'var(--gold)', data: 'var(--c-pantry)', aide: 'var(--gold)', convert: 'var(--c-pantry)' };
 
 // Index de la recherche : [texte du réglage tel qu'affiché, zone, mots en plus]
 const INDEX = [
+  ['Convertisseur', 'convert', 'conversion mesure grammes volume tasse cuillère température four celsius fahrenheit converter measure cup oven'],
   ['Inviter mes amis', 'aide', 'partager inviter amis share invite friends'], ['À propos de Doumouni', 'aide', 'histoire bambara about story'],
   ['Nous contacter', 'aide', 'contact courriel email mail écrire partenariat presse'],
   ['Contrôle parental', 'parental', 'enfant parent enfants kids child parental control'],
@@ -79,6 +82,7 @@ export function settingsView(v, zone, params = {}) {
     if (!Z) return home();
     v.innerHTML = `<div class="top">${back('#/parametres' + (Z.parent ? '/' + Z.parent : ''))}<h1>${Z.title}</h1></div>${PAGES[Z.id]()}`;
     if (Z.id === 'data') usage();
+    if (Z.id === 'convert') bindConvert(v);
   };
   // Arrivée depuis la recherche : on montre le réglage demandé
   const focus = (label) => {
@@ -125,7 +129,7 @@ export function settingsView(v, zone, params = {}) {
       <div class="section set-h2"><h2>Réglages rapides</h2></div>
       <div class="card set-quick">
         <div class="sq-row sq-stack"><span class="sq-l">${icon('sun', { size: 18 })}<span>Apparence</span></span>${seg('theme', settings().theme, [['auto', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']])}</div>
-        <div class="sq-row"><span class="sq-l">${icon('globe', { size: 18 })}<span>Langue</span></span>${seg('lang', lang(), [['fr', 'FR'], ['en', 'EN'], ['es', 'ES']])}</div>
+        <div class="sq-row"><span class="sq-l">${icon('globe', { size: 18 })}<span>Langue</span></span>${seg('lang', lang(), langChoices().main.map((l) => [l, l.toUpperCase()]))}</div>
         <label class="sq-row sq-sw"><span class="sq-l">${icon('bell', { size: 18 })}<span>Mettre les notifications en pause</span></span>${sw('notif.pause', settings().notif?.pause)}</label>
       </div>
       ${[...new Set(ZONES.map((z) => z.group))].map((g) => `<div class="section set-h2"><h2>${g}</h2></div>
@@ -150,6 +154,7 @@ export function settingsView(v, zone, params = {}) {
   }
 
   const PAGES = {
+    convert: convertPage,
     // ---- Contrôle parental ----
     parental: () => {
       if (!S.account()) return `<p class="small muted set-note">Crée un compte pour utiliser le contrôle parental.</p>`;
@@ -286,7 +291,8 @@ export function settingsView(v, zone, params = {}) {
       const st = settings();
       return `
       ${head('globe', 'Langue')}
-      <div class="card set">${seg('lang', lang(), [['fr', 'Français'], ['en', 'English'], ['es', 'Español']])}</div>
+      <div class="card set stack">${seg('lang', lang(), langChoices().main.map((l) => [l, LANGS[l]]))}
+        ${langChoices().others.length ? `<div><div class="set-l">Autres langues</div>${seg('lang', lang(), langChoices().others.map((l) => [l, LANGS[l]]))}</div>` : ''}</div>
       ${head('sun', 'Apparence')}
       <div class="card set stack">
         <div><div class="set-l">Thème</div>${seg('theme', st.theme, [['light', 'Clair'], ['dark', 'Sombre'], ['auto', 'Automatique']])}</div>

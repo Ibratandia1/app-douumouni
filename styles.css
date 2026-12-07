@@ -1511,3 +1511,18 @@ a, button, .chip, .sh-row-b, .me-row { touch-action: manipulation; }
 .card.resto.hc-card { border-color: color-mix(in srgb, #3fbf72 45%, var(--line)); }
 .card.resto .resto-ic { background: #dbe8fb; }
 .card.resto.hc-card .resto-ic { background: #dcf2e3; }
+.onb-others { margin-top: -4px; }
+
+/* Convertisseur de cuisine */
+.cv-in { display: flex; gap: 8px; }
+.cv-in input { flex: 1; min-width: 0; font-size: 1.15rem; font-weight: 700; }
+.cv-in select { flex: 0 0 auto; max-width: 55%; }
+.cv select, .cv input { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: inherit; font: inherit; }
+.cv-out { font-size: 1.15rem; padding: 4px 2px; }
+.cv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.cv-cell { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 12px; background: var(--soft, rgba(127,127,127,.08)); }
+.cv-cell b { font-size: 1.05rem; }
+.cv-cell span { font-size: .78rem; color: var(--muted); }
+.cv-tab { width: 100%; border-collapse: collapse; }
+.cv-tab th, .cv-tab td { text-align: left; padding: 5px 4px; border-top: 1px solid var(--line); }
+.cv-tab th { color: var(--muted); font-weight: 600; border-top: 0; }

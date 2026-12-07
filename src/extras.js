@@ -1,5 +1,5 @@
 // Finitions : mode cuisine, avis, liste de courses, écran de bienvenue.
-import { loc, lang, setLang, t } from './i18n.js';
+import { loc, lang, setLang, t, langChoices, LANGS } from './i18n.js';
 import * as S from './store.js';
 import { formatQty, UNIT_BY_ID, stepMinutes } from './rules.js';
 import { esc, $, $$, toast, modal, closeModal, back } from './ui.js';
@@ -185,13 +185,15 @@ export function onboarding() {
   let seen = false;
   try { seen = !!localStorage.getItem(SEEN); } catch { /* navigation privée */ }
   if (seen) return;
-  // 5 écrans courts : ce qu'est l'appli, puis à quoi sert chaque onglet du bas
+  // Écrans courts : ce qu'est l'appli, à quoi sert chaque onglet, puis les outils
   const slides = [
     { ic: 'chef', t: 'Bienvenue sur Doumouni', p: 'Des recettes publiées par de vrais créateurs, avec les quantités exactes et des étapes claires.' },
     { ic: 'home', tab: 'Accueil', t: 'Trouve quoi cuisiner', p: 'Cherche un plat ou un ingrédient. « Avec mes ingrédients » te montre ce que tu peux faire avec ce que tu as.' },
-    { ic: 'play', tab: 'Fil', t: 'Regarde les vidéos', p: 'Glisse vers le haut pour la recette suivante, touche deux fois pour aimer, et « Voir la recette » pour tout le détail.' },
-    { ic: 'heart', tab: 'Favoris', t: 'Garde tes recettes', p: 'Touche le cœur sur une recette : elle t’attend dans Favoris. Le mode cuisine te guide ensuite étape par étape.' },
-    { ic: 'cart', tab: 'Moi', t: 'Fais tes courses', p: 'Dans Moi → Courses, cherche un produit et choisis la quantité. Ça marche sans compte.' },
+    { ic: 'play', tab: 'Fil', t: 'Regarde et trouve où manger', p: 'Glisse vers le haut pour la vidéo suivante. Dans « Où manger » : des restaurants et de la cuisine maison, avec leurs plats, leurs prix et leurs horaires.' },
+    { ic: 'plus', tab: 'Publier', t: 'Partage tes recettes', p: 'Ajoute la photo du plat, les ingrédients et les étapes. La vidéo et les photos des étapes sont en plus, si tu veux.' },
+    { ic: 'heart', tab: 'Favoris', t: 'Cuisine pas à pas', p: 'Touche le cœur pour garder une recette. Le mode cuisine affiche une étape à la fois, en grand, avec un minuteur.' },
+    { ic: 'cart', tab: 'Moi', t: 'Fais tes courses', p: 'Dans Moi → Courses, cherche un produit et choisis la quantité. Ta liste et tes dernières recettes enregistrées marchent même sans internet.' },
+    { ic: 'cup', t: 'Tes outils de cuisine', p: 'Dans les paramètres : un convertisseur pour les grammes, les tasses, les cuillères et les degrés °C / °F. Et tu peux cacher les aliments que tu ne manges pas.' },
   ];
   let i = 0;
   const done = () => { try { localStorage.setItem(SEEN, '1'); } catch { /* */ } closeModal(); };
@@ -203,7 +205,7 @@ export function onboarding() {
         <div class="onb-art"><span class="onb-ic">${icon(s.ic, { size: 46 })}</span>${s.tab ? `<span class="onb-tab">${icon(s.ic, { size: 16 })}<span>Onglet « ${s.tab} »</span></span>` : ''}</div>
         <h2>${s.t}</h2>
         <p class="onb-p">${s.p}</p>
-        ${i === 0 ? `<div class="chips onb-lang"><button class="chip ${lang() === 'fr' ? 'on' : ''}" data-lang="fr">Français</button><button class="chip ${lang() === 'en' ? 'on' : ''}" data-lang="en">English</button><button class="chip ${lang() === 'es' ? 'on' : ''}" data-lang="es">Español</button></div>` : ''}
+        ${i === 0 ? (() => { const L = langChoices(); return `<div class="chips onb-lang">${L.main.map((l) => `<button class="chip ${lang() === l ? 'on' : ''}" data-lang="${l}">${LANGS[l]}</button>`).join('')}${L.others.length ? `<button class="chip onb-more" data-langmore>🌐 ${t('Autres langues')}</button>` : ''}</div><div class="chips onb-lang onb-others" hidden>${L.others.map((l) => `<button class="chip" data-lang="${l}">${LANGS[l]}</button>`).join('')}</div>`; })() : ''}
         <div class="dots">${slides.map((_, k) => `<span class="${k === i ? 'on' : ''}"></span>`).join('')}</div>
         ${last
           ? `<a class="btn block" href="#/compte" id="acc">Créer mon compte</a><span class="small muted onb-gift">${tok(TOKENS.welcomeBonus)} offerts à l’inscription</span><button class="btn ghost block" id="skip">Découvrir sans compte</button>`
@@ -211,6 +213,7 @@ export function onboarding() {
       </div>`);
     m.onclick = null; // on ne ferme pas en touchant à côté
     m.querySelectorAll('[data-lang]').forEach((b) => (b.onclick = () => b.dataset.lang !== lang() && setLang(b.dataset.lang)));
+    m.querySelector('[data-langmore]')?.addEventListener('click', (e) => { m.querySelector('.onb-others').hidden = false; e.currentTarget.remove(); });
     const go = (d) => { const n = i + d; if (n >= 0 && n < slides.length) { i = n; draw(); } };
     const nx = $('#nx', m); if (nx) nx.onclick = () => go(1);
     const pv = $('#pv', m); if (pv) pv.onclick = () => go(-1);
