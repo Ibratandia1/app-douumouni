@@ -1,0 +1,17 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-JGNfljEhGvLlgyDcSv83gK46wn2lreEfFHSo9xnD9uE=' 'sha256-Wg5zD4Vn9ILsOi/XYsdS5o300R7yO6zgtX1x7O1qfh4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(self), payment=(), usb=()
+
+/*.js
+  Cache-Control: no-cache
+/*.css
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/__version
+  Cache-Control: no-store
+  Content-Type: application/json
