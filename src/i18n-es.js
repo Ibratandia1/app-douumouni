@@ -1937,9 +1937,11 @@ export const EN = {
   "Touche le cœur pour garder une recette. Le mode cuisine affiche une étape à la fois, en grand, avec un minuteur.": "Toca el corazón para guardar una receta. El modo cocina muestra un paso a la vez, en grande, con un temporizador.",
   "Dans Moi → Courses, cherche un produit et choisis la quantité. Ta liste et tes dernières recettes enregistrées marchent même sans internet.": "En Yo → Compra, busca un producto y elige la cantidad. Tu lista y tus últimas recetas guardadas funcionan incluso sin internet.",
   "Tes outils de cuisine": "Tus herramientas de cocina",
-  "Dans les paramètres : un convertisseur pour les grammes, les tasses, les cuillères et les degrés °C / °F. Et tu peux cacher les aliments que tu ne manges pas.": "En los ajustes: un conversor de gramos, tazas, cucharas y grados °C / °F. Y puedes ocultar los alimentos que no comes.",
+  "Dans les paramètres : un convertisseur pour la température du four (°C / °F), les poids, et les volumes en grammes. Et tu peux cacher les aliments que tu ne manges pas.": "En los ajustes: un conversor para la temperatura del horno (°C / °F), los pesos y los volúmenes a gramos. Y puedes ocultar los alimentos que no comes.",
   "Volume en poids": "Volumen a peso",
   "Ta recette parle en tasses ou en cuillères et tu as une balance ? Choisis l’ingrédient et la quantité.": "¿Tu receta usa tazas o cucharas y tienes una báscula? Elige el ingrediente y la cantidad.",
+  "Convertir en": "Convertir a",
+  "Valeurs moyennes : le poids réel peut changer un peu.": "Valores medios: el peso real puede variar un poco.",
 };
 
 

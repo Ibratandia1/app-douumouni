@@ -1528,3 +1528,4 @@ a, button, .chip, .sh-row-b, .me-row { touch-action: manipulation; }
 .cv-tab th { color: var(--muted); font-weight: 600; border-top: 0; }
 .cv-big { font-size: 1.6rem; }
 .cv > select { width: 100%; }
+.cv select { width: 100%; } .cv .cv-in select { width: auto; }

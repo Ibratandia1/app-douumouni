@@ -1541,10 +1541,13 @@ const UI = {
   "Touche le cœur pour garder une recette. Le mode cuisine affiche une étape à la fois, en grand, avec un minuteur.": "Tap the heart to keep a recipe. Cooking mode shows one step at a time, in large text, with a timer.",
   "Dans Moi → Courses, cherche un produit et choisis la quantité. Ta liste et tes dernières recettes enregistrées marchent même sans internet.": "In Me → Groceries, search for a product and pick the quantity. Your list and your latest saved recipes work even without internet.",
   "Tes outils de cuisine": "Your cooking tools",
-  "Dans les paramètres : un convertisseur pour les grammes, les tasses, les cuillères et les degrés °C / °F. Et tu peux cacher les aliments que tu ne manges pas.": "In settings: a converter for grams, cups, spoons and °C / °F. And you can hide foods you don’t eat.",
+  "Dans les paramètres : un convertisseur pour la température du four (°C / °F), les poids, et les volumes en grammes. Et tu peux cacher les aliments que tu ne manges pas.": "In settings: a converter for oven temperature (°C / °F), weights, and volumes to grams. And you can hide foods you don’t eat.",
   // Catalogue par rayon (2026-12-04)
   "Volume en poids": "Volume to weight",
   "Ta recette parle en tasses ou en cuillères et tu as une balance ? Choisis l’ingrédient et la quantité.": "Your recipe uses cups or spoons and you have a scale? Pick the ingredient and the amount.",
+  // Catalogue par rayon (2026-12-04)
+  "Convertir en": "Convert to",
+  "Valeurs moyennes : le poids réel peut changer un peu.": "Average values: the real weight may vary a little.",
 };
 
 // Contenu des exemples : créateurs, marques, recettes, avis.

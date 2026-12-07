@@ -193,7 +193,7 @@ export function onboarding() {
     { ic: 'plus', tab: 'Publier', t: 'Partage tes recettes', p: 'Ajoute la photo du plat, les ingrédients et les étapes. La vidéo et les photos des étapes sont en plus, si tu veux.' },
     { ic: 'heart', tab: 'Favoris', t: 'Cuisine pas à pas', p: 'Touche le cœur pour garder une recette. Le mode cuisine affiche une étape à la fois, en grand, avec un minuteur.' },
     { ic: 'cart', tab: 'Moi', t: 'Fais tes courses', p: 'Dans Moi → Courses, cherche un produit et choisis la quantité. Ta liste et tes dernières recettes enregistrées marchent même sans internet.' },
-    { ic: 'cup', t: 'Tes outils de cuisine', p: 'Dans les paramètres : un convertisseur pour les grammes, les tasses, les cuillères et les degrés °C / °F. Et tu peux cacher les aliments que tu ne manges pas.' },
+    { ic: 'cup', t: 'Tes outils de cuisine', p: 'Dans les paramètres : un convertisseur pour la température du four (°C / °F), les poids, et les volumes en grammes. Et tu peux cacher les aliments que tu ne manges pas.' },
   ];
   let i = 0;
   const done = () => { try { localStorage.setItem(SEEN, '1'); } catch { /* */ } closeModal(); };

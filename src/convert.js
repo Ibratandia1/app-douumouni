@@ -1,13 +1,13 @@
 // Convertisseur de cuisine (Paramètres → Outils de cuisine) :
-// température °C/°F, poids, volumes, et tasses → grammes pour les ingrédients courants.
+// température °C/°F, poids, et volume (ml, l) → poids pour les ingrédients courants.
 import { t, lang } from './i18n.js';
 import { icon } from './icons.js';
 
 // Unités de poids en grammes
 const WEIGHT = [['g', 'g', 1], ['kg', 'kg', 1000], ['oz', 'oz', 28.3495], ['lb', 'lb (livre)', 453.592]];
-// Unités de volume en millilitres (tasse de 250 ml, comme au Canada et en Afrique de l'Ouest)
-const VOLUME = [['ml', 'ml', 1], ['l', 'l', 1000], ['cc', 'c. à café', 5], ['cs', 'c. à soupe', 15], ['tasse', 'tasse (250 ml)', 250]];
-// Poids d'une tasse de 250 ml, en grammes (valeurs moyennes)
+// Unités de volume en millilitres
+const VOLUME = [['ml', 'ml', 1], ['l', 'l', 1000]];
+// Poids de 250 ml, en grammes (valeurs moyennes)
 const CUP = [
   ['farine', 'Farine', 130], ['sucre', 'Sucre', 210], ['glace', 'Sucre glace', 130], ['cassonade', 'Cassonade', 220],
   ['riz', 'Riz cru', 200], ['semoule', 'Couscous / semoule', 180], ['avoine', 'Flocons d’avoine', 95], ['cacao', 'Cacao en poudre', 90],
@@ -38,11 +38,11 @@ export function convertPage() {
     </div>
     ${head('cup', 'Volume en poids')}
     <div class="card set stack cv">
-      <p class="small muted" style="margin:0">Ta recette parle en tasses ou en cuillères et tu as une balance ? Choisis l’ingrédient et la quantité.</p>
-      <select id="cvI" aria-label="Ingrédient">${opts(CUP, 'farine')}</select>
-      <div class="cv-in"><input id="cvC" type="text" inputmode="decimal" value="1" aria-label="Quantité"><select id="cvCu" aria-label="Unité">${opts(VOLUME, 'tasse')}</select></div>
+      <div><div class="set-l">Ingrédient</div><select id="cvI" aria-label="Ingrédient">${opts(CUP, 'farine')}</select></div>
+      <div><div class="set-l">Volume</div><div class="cv-in"><input id="cvC" type="text" inputmode="decimal" value="250" aria-label="Volume"><select id="cvCu" aria-label="Unité">${opts(VOLUME, 'ml')}</select></div></div>
+      <div><div class="set-l">Convertir en</div><select id="cvCw" aria-label="Convertir en">${opts(WEIGHT, 'g')}</select></div>
       <div class="cv-out" id="cvCo" aria-live="polite"></div>
-      <p class="small muted" style="margin:0">Valeurs moyennes : le poids réel change un peu selon la façon de remplir la tasse.</p>
+      <p class="small muted" style="margin:0">Valeurs moyennes : le poids réel peut changer un peu.</p>
     </div>`;
 }
 
@@ -68,8 +68,9 @@ export function bindConvert(v) {
     if (!Number.isFinite(n)) { $('cvCo').innerHTML = bad; return; }
     const ml = n * VOLUME.find(([k]) => k === $('cvCu').value)[2];
     const g = ml / 250 * CUP.find(([k]) => k === $('cvI').value)[2];
-    const what = `${num(n)} ${t(VOLUME.find(([k]) => k === $('cvCu').value)[1])} · ${t(CUP.find(([k]) => k === $('cvI').value)[1])}`;
-    $('cvCo').innerHTML = `<span class="small muted">${what}</span><br><b class="cv-big">≈ ${num(g)} g</b>`;
+    const [, wl, wf] = WEIGHT.find(([k]) => k === $('cvCw').value);
+    const what = `${num(n)} ${$('cvCu').value} · ${t(CUP.find(([k]) => k === $('cvI').value)[1])}`;
+    $('cvCo').innerHTML = `<span class="small muted">${what}</span><br><b class="cv-big">≈ ${num(g / wf)} ${t(wl)}</b>`;
   };
   const W = multi('cvW', 'cvWu', 'cvWo', WEIGHT);
   const run = () => { temp(); W(); cups(); };
