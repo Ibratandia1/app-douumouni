@@ -85,7 +85,7 @@ export function feedView(v) {
           ? `<div class="rv-meta eat-${(S.eateryOf(S.creator(r.creator)) || S.EATERIES.restaurant).id}">${(S.eateryOf(S.creator(r.creator)) || S.EATERIES.restaurant).icon} ${(S.eateryOf(S.creator(r.creator)) || S.EATERIES.restaurant).dish}${r.price != null ? ' · ' + money(r.price, S.currencyOf(r)) : ''}${S.creator(r.creator)?.city ? ' · ' + esc(S.creator(r.creator).city) : ''}</div>
              ${openLine(r)}
              <button class="rv-open" data-open="${esc(r.id)}">Voir le plat ▲</button>`
-          : `<div class="rv-meta">⏱ ${fmtTime(r.time)} · ${esc(r.difficulty)} · ${r.steps.length} étapes</div>
+          : `<div class="rv-chips"><span>⏱ ${fmtTime(r.time)}</span><span>${esc(r.difficulty)}</span><span>${r.steps.length} étapes</span></div>
              <button class="rv-open" data-open="${esc(r.id)}">Voir la recette ▲</button>`}
       </div>
     </section>`;

@@ -4,6 +4,7 @@ import * as S from './store.js';
 import { esc, $, toast, modal, closeModal, back } from './ui.js';
 import { TOKENS, PACKS, packPrice, tok } from './tokens.js';
 import { needAccount } from './account.js';
+import { icon } from './icons.js';
 
 const SIM = '<div class="sim">🧪 Simulation : les prix ne sont pas encore fixés et aucun paiement n’est encaissé.</div>';
 
@@ -13,39 +14,56 @@ export function walletView(v) {
     needAccount('Les jetons sont rattachés à ton compte.');
     return;
   }
+  let all = false; // historique complet ou 8 derniers
   const draw = () => {
     const log = S.tokenLog();
+    const given = log.filter((l) => l.delta < 0).reduce((n, l) => n - l.delta, 0);
+    const mine = S.meId();
+    const when = (at) => new Date(at).toLocaleString(loc(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     v.innerHTML = `
       <div class="top">${back('#/moi')}<h1>Mes jetons</h1></div>
-      <div class="card center" style="background:linear-gradient(135deg,#fff3d6,#ffd98a);color:#5a3d00">
-        <div style="font-size:2.6rem">${TOKENS.icon}</div>
-        <div style="font-size:2rem;font-weight:800">${S.tokens()}</div>
-        <div>${TOKENS.name}s disponibles</div>
+      <div class="card wl-hero">
+        <span class="wl-coin">${TOKENS.icon}</span>
+        <div class="wl-bal">${S.tokens()}</div>
+        <div class="wl-sub">${TOKENS.name}s disponibles</div>
+        <div class="wl-stats">
+          <div><b>${given}</b><span>offerts</span></div>
+          ${mine ? `<div><b>${S.earnings(mine)}</b><span>reçus</span></div>` : ''}
+        </div>
       </div>
 
-      <div class="section"><h2>À quoi servent les jetons ?</h2></div>
-      <div class="card small stack">
-        <div>💛 <b>Remercier un créateur</b> : offre-lui des jetons depuis sa page ou à la fin d'une recette.</div>
-        <div>👩‍🍳 <b>Pour les créateurs</b> : les jetons reçus sont comptés sur leur profil (conversion en euros prévue plus tard).</div>
+      <div class="section"><h2>Comment ça marche</h2></div>
+      <div class="wl-steps">
+        <div class="wl-step"><span class="wl-n">1</span><b>Recharge</b><span>Choisis un pack ci-dessous.</span></div>
+        <div class="wl-step"><span class="wl-n">2</span><b>Offre</b><span>Sur une recette ou la page d’un créateur.</span></div>
+        <div class="wl-step"><span class="wl-n">3</span><b>Il reçoit</b><span>Tes jetons l’aident à publier plus.</span></div>
       </div>
+      <a class="btn soft block wl-find" href="#/fil">${icon('heart', { size: 18 })}<span>Trouver un créateur à soutenir</span></a>
 
-      <div class="section"><h2>Acheter des jetons</h2></div>
+      <div class="section"><h2>Recharger</h2></div>
       ${SIM}
-      <div class="plans" style="margin-top:10px">${PACKS.map((p) => `
-        <button class="plan ${p.best ? 'best' : ''}" data-pack="${p.id}">
-          <div style="font-size:1.6rem">${TOKENS.icon}</div>
-          <div class="grow"><b>${p.tokens} ${TOKENS.name}s</b>${p.bonus ? ` <span class="badge mine">+${p.bonus} offerts</span>` : ''}${p.best ? ' <span class="badge" style="background:var(--accent-soft);color:var(--accent)">Populaire</span>' : ''}</div>
-          <div class="center"><div class="price" style="font-size:1rem">${packPrice(p)}</div></div>
+      <div class="wl-packs">${PACKS.map((p) => `
+        <button class="wl-pack ${p.best ? 'best' : ''}" data-pack="${p.id}">
+          ${p.best ? '<span class="wl-pop">Populaire</span>' : ''}
+          <span class="wl-pc">${TOKENS.icon}</span>
+          <b class="wl-pn">${p.tokens}</b>
+          <span class="wl-pl">${TOKENS.name}s</span>
+          ${p.bonus ? `<span class="wl-bonus">+${p.bonus} offerts</span>` : '<span class="wl-bonus none"></span>'}
+          <span class="wl-price">${packPrice(p)}</span>
         </button>`).join('')}</div>
 
       <div class="section"><h2>Historique</h2></div>
-      ${log.length ? `<div class="card small">${log.slice(0, 30).map((l) => `
-        <div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
-          <span class="grow">${esc(l.label)}<br><span class="muted">${new Date(l.at).toLocaleString(loc(), { dateStyle: 'short', timeStyle: 'short' })}</span></span>
-          <b style="color:${l.delta > 0 ? 'var(--ok)' : 'var(--bad)'}">${l.delta > 0 ? '+' : ''}${l.delta}</b>
-        </div>`).join('')}</div>` : '<p class="muted small">Aucun mouvement pour l’instant.</p>'}`;
+      ${log.length ? `<div class="card wl-log">${log.slice(0, all ? 60 : 8).map((l) => `
+        <div class="wl-row">
+          <span class="wl-ic ${l.delta > 0 ? 'in' : 'out'}">${l.delta > 0 ? '+' : '−'}</span>
+          <span class="grow"><span class="wl-lbl">${esc(l.label)}</span><span class="wl-when">${when(l.at)}</span></span>
+          <b class="wl-d ${l.delta > 0 ? 'in' : ''}">${l.delta > 0 ? '+' : '−'}${Math.abs(l.delta)}</b>
+        </div>`).join('')}
+        ${log.length > 8 ? `<button class="wl-more" data-all>${all ? 'Voir moins' : 'Tout voir'}</button>` : ''}</div>`
+        : '<div class="card wl-empty small muted">Aucun mouvement pour l’instant. Tes achats et tes cadeaux apparaîtront ici.</div>'}`;
   };
   v.addEventListener('click', (e) => {
+    if (e.target.closest('[data-all]')) { all = !all; draw(); return; }
     const b = e.target.closest('[data-pack]');
     if (!b) return;
     const p = PACKS.find((x) => x.id === b.dataset.pack);

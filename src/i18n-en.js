@@ -1548,6 +1548,18 @@ const UI = {
   // Catalogue par rayon (2026-12-04)
   "Convertir en": "Convert to",
   "Valeurs moyennes : le poids réel peut changer un peu.": "Average values: the real weight may vary a little.",
+  // Catalogue par rayon (2026-12-04)
+  "offerts": "given",
+  "Recharge": "Top up",
+  "Choisis un pack ci-dessous.": "Pick a pack below.",
+  "Offre": "Give",
+  "Sur une recette ou la page d’un créateur.": "On a recipe or a creator’s page.",
+  "Il reçoit": "They receive",
+  "Tes jetons l’aident à publier plus.": "Your tokens help them post more.",
+  "Trouver un créateur à soutenir": "Find a creator to support",
+  "Recharger": "Top up",
+  "Voir moins": "See less",
+  "Aucun mouvement pour l’instant. Tes achats et tes cadeaux apparaîtront ici.": "No activity yet. Your purchases and gifts will show up here.",
 };
 
 // Contenu des exemples : créateurs, marques, recettes, avis.

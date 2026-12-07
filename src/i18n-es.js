@@ -1942,6 +1942,17 @@ export const EN = {
   "Ta recette parle en tasses ou en cuillères et tu as une balance ? Choisis l’ingrédient et la quantité.": "¿Tu receta usa tazas o cucharas y tienes una báscula? Elige el ingrediente y la cantidad.",
   "Convertir en": "Convertir a",
   "Valeurs moyennes : le poids réel peut changer un peu.": "Valores medios: el peso real puede variar un poco.",
+  "offerts": "regaladas",
+  "Recharge": "Recarga",
+  "Choisis un pack ci-dessous.": "Elige un paquete abajo.",
+  "Offre": "Regala",
+  "Sur une recette ou la page d’un créateur.": "En una receta o en la página de un creador.",
+  "Il reçoit": "Lo recibe",
+  "Tes jetons l’aident à publier plus.": "Tus fichas le ayudan a publicar más.",
+  "Trouver un créateur à soutenir": "Encontrar un creador al que apoyar",
+  "Recharger": "Recargar",
+  "Voir moins": "Ver menos",
+  "Aucun mouvement pour l’instant. Tes achats et tes cadeaux apparaîtront ici.": "Aún no hay movimientos. Tus compras y regalos aparecerán aquí.",
 };
 
 
