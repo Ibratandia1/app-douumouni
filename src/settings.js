@@ -5,7 +5,7 @@ const KEY = 'doumouni.settings';
 /** Numéro de version affiché (Moi, Paramètres) : permet de vérifier que le téléphone a la dernière version. */
 /** Adresse courriel de contact affichée dans « Nous contacter » (pas de numéro de téléphone). */
 export const CONTACT_EMAIL = 'contact@doumouni.app';
-export const VERSION = '7.8';
+export const VERSION = '7.9';
 const reduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 export const DEFAULTS = {
   theme: 'dark', // 'auto' | 'light' | 'dark' (sombre par défaut)
