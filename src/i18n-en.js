@@ -1542,6 +1542,9 @@ const UI = {
   "Dans Moi → Courses, cherche un produit et choisis la quantité. Ta liste et tes dernières recettes enregistrées marchent même sans internet.": "In Me → Groceries, search for a product and pick the quantity. Your list and your latest saved recipes work even without internet.",
   "Tes outils de cuisine": "Your cooking tools",
   "Dans les paramètres : un convertisseur pour les grammes, les tasses, les cuillères et les degrés °C / °F. Et tu peux cacher les aliments que tu ne manges pas.": "In settings: a converter for grams, cups, spoons and °C / °F. And you can hide foods you don’t eat.",
+  // Catalogue par rayon (2026-12-04)
+  "Volume en poids": "Volume to weight",
+  "Ta recette parle en tasses ou en cuillères et tu as une balance ? Choisis l’ingrédient et la quantité.": "Your recipe uses cups or spoons and you have a scale? Pick the ingredient and the amount.",
 };
 
 // Contenu des exemples : créateurs, marques, recettes, avis.

@@ -36,15 +36,11 @@ export function convertPage() {
       <div class="cv-in"><input id="cvW" type="text" inputmode="decimal" value="500" aria-label="Poids"><select id="cvWu" aria-label="Unité">${opts(WEIGHT, 'g')}</select></div>
       <div class="cv-grid" id="cvWo" aria-live="polite"></div>
     </div>
-    ${head('cup', 'Volume')}
+    ${head('cup', 'Volume en poids')}
     <div class="card set stack cv">
-      <div class="cv-in"><input id="cvV" type="text" inputmode="decimal" value="1" aria-label="Volume"><select id="cvVu" aria-label="Unité">${opts(VOLUME, 'tasse')}</select></div>
-      <div class="cv-grid" id="cvVo" aria-live="polite"></div>
-    </div>
-    ${head('plate', 'Tasses et cuillères en grammes')}
-    <div class="card set stack cv">
+      <p class="small muted" style="margin:0">Ta recette parle en tasses ou en cuillères et tu as une balance ? Choisis l’ingrédient et la quantité.</p>
       <select id="cvI" aria-label="Ingrédient">${opts(CUP, 'farine')}</select>
-      <div class="cv-in"><input id="cvC" type="text" inputmode="decimal" value="1" aria-label="Quantité"><select id="cvCu" aria-label="Unité">${opts(VOLUME.filter(([v]) => ['tasse', 'cs', 'cc'].includes(v)), 'tasse')}</select></div>
+      <div class="cv-in"><input id="cvC" type="text" inputmode="decimal" value="1" aria-label="Quantité"><select id="cvCu" aria-label="Unité">${opts(VOLUME, 'tasse')}</select></div>
       <div class="cv-out" id="cvCo" aria-live="polite"></div>
       <p class="small muted" style="margin:0">Valeurs moyennes : le poids réel change un peu selon la façon de remplir la tasse.</p>
     </div>`;
@@ -72,11 +68,11 @@ export function bindConvert(v) {
     if (!Number.isFinite(n)) { $('cvCo').innerHTML = bad; return; }
     const ml = n * VOLUME.find(([k]) => k === $('cvCu').value)[2];
     const g = ml / 250 * CUP.find(([k]) => k === $('cvI').value)[2];
-    $('cvCo').innerHTML = `<b>≈ ${num(g)} g</b>`;
+    const what = `${num(n)} ${t(VOLUME.find(([k]) => k === $('cvCu').value)[1])} · ${t(CUP.find(([k]) => k === $('cvI').value)[1])}`;
+    $('cvCo').innerHTML = `<span class="small muted">${what}</span><br><b class="cv-big">≈ ${num(g)} g</b>`;
   };
   const W = multi('cvW', 'cvWu', 'cvWo', WEIGHT);
-  const V = multi('cvV', 'cvVu', 'cvVo', VOLUME);
-  const run = () => { temp(); W(); V(); cups(); };
+  const run = () => { temp(); W(); cups(); };
   v.querySelectorAll('.cv input, .cv select').forEach((el) => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', run));
   run();
 }

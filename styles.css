@@ -1526,3 +1526,5 @@ a, button, .chip, .sh-row-b, .me-row { touch-action: manipulation; }
 .cv-tab { width: 100%; border-collapse: collapse; }
 .cv-tab th, .cv-tab td { text-align: left; padding: 5px 4px; border-top: 1px solid var(--line); }
 .cv-tab th { color: var(--muted); font-weight: 600; border-top: 0; }
+.cv-big { font-size: 1.6rem; }
+.cv > select { width: 100%; }

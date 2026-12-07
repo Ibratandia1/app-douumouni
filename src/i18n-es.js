@@ -1938,6 +1938,8 @@ export const EN = {
   "Dans Moi → Courses, cherche un produit et choisis la quantité. Ta liste et tes dernières recettes enregistrées marchent même sans internet.": "En Yo → Compra, busca un producto y elige la cantidad. Tu lista y tus últimas recetas guardadas funcionan incluso sin internet.",
   "Tes outils de cuisine": "Tus herramientas de cocina",
   "Dans les paramètres : un convertisseur pour les grammes, les tasses, les cuillères et les degrés °C / °F. Et tu peux cacher les aliments que tu ne manges pas.": "En los ajustes: un conversor de gramos, tazas, cucharas y grados °C / °F. Y puedes ocultar los alimentos que no comes.",
+  "Volume en poids": "Volumen a peso",
+  "Ta recette parle en tasses ou en cuillères et tu as une balance ? Choisis l’ingrédient et la quantité.": "¿Tu receta usa tazas o cucharas y tienes una báscula? Elige el ingrediente y la cantidad.",
 };
 
 
