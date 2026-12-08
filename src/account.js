@@ -217,7 +217,8 @@ export function meView(v, _, params = {}) {
   draw();
 }
 
-const COLORS = ['#d9624b', '#5a7bd6', '#3c9a72', '#b5651d', '#8e5bb5', '#c2407a'];
+// Couleurs de page proposées (douces, lisibles avec du texte blanc)
+const COLORS = ['#c0674f', '#b07a3c', '#4f9a76', '#4f9aa6', '#5f84c4', '#8a6bb5', '#c25b84', '#6b6f78'];
 export function profileSheet(after) {
   if (!needAccount('Crée un compte pour avoir ton profil de créateur et publier tes recettes.')) return;
   const me = S.get().profile || { name: S.account().name };
@@ -256,9 +257,15 @@ export function profileSheet(after) {
         <div class="field r-only" ${me.kind === 'homecook' ? 'hidden' : ''}><label for="pph">Téléphone (facultatif)</label><input class="in" id="pph" name="phone" type="tel" maxlength="20" value="${esc(me.phone || '')}"></div>
       </div>
       <div class="field"><label for="pb">Présentation</label><textarea class="in" id="pb" name="bio" maxlength="240" placeholder="Ta cuisine en quelques mots">${esc(me.bio || '')}</textarea></div>
-      <div class="field"><span class="lbl">Couleur</span><div class="row" style="flex-wrap:wrap">${COLORS.map((c) => `<label style="cursor:pointer"><input type="radio" name="color" value="${c}" ${c === (me.color || COLORS[0]) ? 'checked' : ''} style="accent-color:${c}"> <span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:${c};vertical-align:middle"></span></label>`).join('')}</div></div>
+      ${(() => { const cur = me.color || COLORS[0]; const list = COLORS.includes(cur) ? COLORS : [cur, ...COLORS]; return `<div class="field"><span class="lbl">Couleur de ta page</span>
+        <span class="hint">Elle colore le haut de ta page et ton rond de profil.</span>
+        <div class="pc-prev" id="pcprev" style="--pc:${cur}"><span class="pc-band"></span><img id="pcav" src="${avatar(me.name || 'Moi', cur)}" alt=""></div>
+        <div class="pc-sw" role="radiogroup" aria-label="Couleur de ta page">${list.map((c) => `<label class="pc-dot" style="--pc:${c}"><input type="radio" name="color" value="${c}" ${c === cur ? 'checked' : ''} aria-label="${c}"><span></span></label>`).join('')}</div></div>`; })()}
       <div class="two"><button type="button" class="btn ghost" data-close>Annuler</button><button class="btn">Enregistrer</button></div>
     </form>`);
+  const paintPrev = () => { const c = m.querySelector('input[name="color"]:checked')?.value || COLORS[0]; const n = m.querySelector('[name="name"]')?.value.trim() || me.name || 'Moi'; m.querySelector('#pcprev')?.style.setProperty('--pc', c); const av = m.querySelector('#pcav'); if (av) av.src = avatar(n, c); };
+  m.querySelectorAll('input[name="color"]').forEach((i) => i.addEventListener('change', paintPrev));
+  m.querySelector('[name="name"]')?.addEventListener('input', paintPrev);
   let kind = S.eateryOf(me) ? me.kind : 'cook';
   const kind0 = kind;
   m.querySelectorAll('#pkind [data-k]').forEach((b) => (b.onclick = () => {

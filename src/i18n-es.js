@@ -1953,6 +1953,8 @@ export const EN = {
   "Recharger": "Recargar",
   "Voir moins": "Ver menos",
   "Aucun mouvement pour l’instant. Tes achats et tes cadeaux apparaîtront ici.": "Aún no hay movimientos. Tus compras y regalos aparecerán aquí.",
+  "Couleur de ta page": "Color de tu página",
+  "Elle colore le haut de ta page et ton rond de profil.": "Colorea la parte superior de tu página y el círculo de tu perfil.",
 };
 
 

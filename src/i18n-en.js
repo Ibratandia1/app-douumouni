@@ -1560,6 +1560,9 @@ const UI = {
   "Recharger": "Top up",
   "Voir moins": "See less",
   "Aucun mouvement pour l’instant. Tes achats et tes cadeaux apparaîtront ici.": "No activity yet. Your purchases and gifts will show up here.",
+  // Catalogue par rayon (2026-12-04)
+  "Couleur de ta page": "Your page colour",
+  "Elle colore le haut de ta page et ton rond de profil.": "It colours the top of your page and your profile picture circle.",
 };
 
 // Contenu des exemples : créateurs, marques, recettes, avis.
