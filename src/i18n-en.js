@@ -1573,6 +1573,8 @@ const UI = {
   "Photo trop petite : choisis une image plus grande.": "Photo too small: pick a bigger image.",
   "🔊 Écouter à voix haute": "🔊 Read aloud",
   "⏹ Arrêter la lecture": "⏹ Stop reading",
+  // Catalogue par rayon (2026-12-04)
+  "Dernière mise à jour : 8 décembre 2026. Doumouni suit la loi fédérale canadienne sur la protection des renseignements personnels (LPRPDE).": "Last updated: December 8, 2026. Doumouni follows Canada’s federal privacy law (PIPEDA).",
 };
 
 // Contenu des exemples : créateurs, marques, recettes, avis.

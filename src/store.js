@@ -340,7 +340,7 @@ export function tryFail(k) {
 }
 export const tryOk = (k) => saveTries(k, { n: 0, until: 0 });
 /** Version des conditions et de la politique acceptées à l'inscription (preuve de consentement). */
-export const TERMS_VERSION = '2026-12-05';
+export const TERMS_VERSION = '2026-12-08';
 export async function signUp({ name, email, password, agegroup, parent, ppin, terms }) {
   email = cleanEmail(email);
   name = (name || '').trim();

@@ -1,5 +1,5 @@
 // Service worker : l'application s'installe sur le téléphone et marche sans réseau.
-const CACHE = 'doumouni-v100';
+const CACHE = 'doumouni-v101';
 const FILES = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'src/account.js',
@@ -21,6 +21,7 @@ const FILES = [
   'src/social.js',
   'src/settingsView.js',
   'src/convert.js',
+  'src/legal.js',
   'src/illus.js',
   'src/photos.js',
   'src/publish.js',

@@ -1964,6 +1964,7 @@ export const EN = {
   "Photo trop petite : choisis une image plus grande.": "Foto demasiado pequeña: elige una imagen más grande.",
   "🔊 Écouter à voix haute": "🔊 Escuchar en voz alta",
   "⏹ Arrêter la lecture": "⏹ Detener la lectura",
+  "Dernière mise à jour : 8 décembre 2026. Doumouni suit la loi fédérale canadienne sur la protection des renseignements personnels (LPRPDE).": "Última actualización: 8 de diciembre de 2026. Doumouni sigue la ley federal canadiense de protección de datos personales (PIPEDA).",
 };
 
 

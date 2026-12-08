@@ -13,6 +13,7 @@ import { avatar } from './illus.js';
 import { reportSheet, replayHints } from './help.js';
 import { KINDS } from './inbox.js';
 import { convertPage, bindConvert } from './convert.js';
+import { TERMS, RULES, POLICY, LEGAL_DATE } from './legal.js';
 
 import { VERSION, CONTACT_EMAIL } from './settings.js';
 export { VERSION };
@@ -598,59 +599,6 @@ export function downloadMyData() {
 
 // ---- Conditions d'utilisation (Nouveau-Brunswick, Canada) et Confidentialité --------
 // Modèle rédigé simplement : à faire relire par un avocat du Nouveau-Brunswick avant le lancement public.
-const TERMS = {
-  fr: { title: "Conditions d'utilisation", date: 'Dernière mise à jour : 4 décembre 2026', note: 'Modèle à faire relire par un avocat avant le lancement public.', s: [
-    ['1. Qui nous sommes', 'Doumouni est une application de recettes de cuisine exploitée depuis le Nouveau-Brunswick, au Canada. En créant un compte ou en utilisant l’application, tu acceptes ces conditions. Si tu ne les acceptes pas, n’utilise pas Doumouni.'],
-    ['2. Âge et contrôle parental', 'Doumouni est ouvert à tous les âges, pour apprendre à cuisiner. Pour un enfant de moins de 13 ans, un parent ou tuteur crée le compte ou donne son accord, et choisit un code de contrôle parental : il décide si l’enfant peut commenter et avoir des conversations. Avant 18 ans (âge de la majorité au Nouveau-Brunswick), l’accord d’un parent est aussi nécessaire pour acheter des jetons.'],
-    ['3. Ton compte', 'Tu donnes des informations exactes, tu gardes ton mot de passe pour toi et tu nous préviens si quelqu’un utilise ton compte. Tu es responsable de ce qui est publié depuis ton compte. Tu peux supprimer ton compte à tout moment dans Paramètres.'],
-    ['4. Ce que tu publies', 'Tu restes propriétaire de tes recettes, photos et vidéos. Tu nous donnes seulement le droit, gratuit et mondial, de les afficher, les adapter au format de l’application et les faire découvrir dans Doumouni (fil, recherche, partage) tant qu’elles sont en ligne. Ce droit s’arrête quand tu les supprimes, sauf pour les copies déjà partagées par d’autres.'],
-    ['5. Règles à respecter', 'Publie seulement ce qui t’appartient ou ce que tu as le droit d’utiliser. Interdit : copier la recette, la photo ou la vidéo d’un autre sans permission, les insultes, le harcèlement, la haine, la nudité, la violence, les arnaques, la publicité non demandée et tout contenu illégal au Canada. Une recette doit donner des quantités précises et des étapes vraies.'],
-    ['6. Notes et commentaires', 'Les notes portent sur la recette et le plat, jamais sur la personne. Les commentaires restent respectueux. Tu peux bloquer un compte, régler qui peut t’écrire et signaler un contenu à tout moment.'],
-    ['7. Santé, allergies et sécurité', 'Les recettes sont partagées par des membres : elles ne remplacent pas l’avis d’un professionnel de la santé. Les régimes et allergènes sont indiqués à titre d’aide d’après les ingrédients ; vérifie toujours les étiquettes et demande au restaurant en cas d’allergie. Respecte les règles d’hygiène et de cuisson. Tu cuisines sous ta propre responsabilité.'],
-    ['8. Restaurants et marques', 'Les plats de restaurants et les contenus payés par une marque sont signalés par « Sponsorisé ». Une marque ne peut jamais changer les quantités d’une recette. Les publicités sont séparées des recettes et clairement indiquées. Les restaurants et les cuisiniers « Cuisine maison » peuvent présenter leurs plats à vendre : Doumouni n’est qu’une vitrine. La commande, le paiement et la livraison se font directement entre eux et l’acheteur, sans Doumouni. Chaque vendeur est seul responsable de l’hygiène, des allergènes, de ses prix et des permis exigés dans sa province.'],
-    ['9. Recettes gratuites et jetons', 'Toutes les recettes sont gratuites. Les jetons servent seulement à soutenir les créateurs : ils n’ont pas de valeur en argent hors de Doumouni, ne sont pas remboursables (sauf si la loi l’exige) et ne peuvent pas être revendus. Les prix sont affichés en dollars canadiens, taxes applicables en plus (TVH au Nouveau-Brunswick). Dans la version actuelle, les jetons sont simulés et aucun argent n’est encaissé.'],
-    ['10. Retrait de contenu et suspension', 'Nous pouvons retirer un contenu ou suspendre un compte qui ne respecte pas ces règles ou la loi. Si c’est possible, nous te dirons pourquoi et tu pourras nous répondre.'],
-    ['11. Droits d’auteur', 'Si tu penses qu’un contenu copie ton travail, signale-le dans l’application (Paramètres → Assistance → Signaler un problème) avec le lien du contenu et la preuve que tu en es l’auteur. Nous suivons la Loi sur le droit d’auteur du Canada.'],
-    ['12. Le service tel quel', 'Nous faisons de notre mieux pour que Doumouni marche bien, mais l’application est fournie telle quelle : elle peut avoir des erreurs ou être interrompue. Dans les limites permises par la loi, nous ne sommes pas responsables des dommages indirects liés à son utilisation. Rien dans ces conditions ne retire les droits que la loi te garantit comme consommateur.'],
-    ['13. Changements', 'Nous pouvons modifier ces conditions. Si un changement est important, nous te prévenons dans l’application avant qu’il s’applique. Continuer à utiliser Doumouni après ce délai veut dire que tu l’acceptes.'],
-    ['14. Loi applicable', 'Ces conditions sont régies par les lois du Nouveau-Brunswick et les lois fédérales du Canada qui s’y appliquent. En cas de désaccord, on essaie d’abord de s’entendre à l’amiable ; sinon, les tribunaux du Nouveau-Brunswick sont compétents, sauf si la loi de ta province te donne le droit d’aller devant les tiens.'],
-    ['15. Nous joindre', 'Pour une question, une plainte ou une demande : Paramètres → Assistance → Signaler un problème. Nous répondons dès que possible.'],
-  ] },
-  en: { title: 'Terms of use', date: 'Last updated: December 4, 2026', note: 'Template to be reviewed by a lawyer before the public launch.', s: [
-    ['1. Who we are', 'Doumouni is a recipe app operated from New Brunswick, Canada. By creating an account or using the app, you accept these terms. If you do not accept them, do not use Doumouni.'],
-    ['2. Age and parental control', 'Doumouni is open to all ages, to learn how to cook. For a child under 13, a parent or guardian creates the account or gives consent, and chooses a parental control code: they decide whether the child can comment and have conversations. Under 18 (the age of majority in New Brunswick), a parent’s consent is also needed to buy tokens.'],
-    ['3. Your account', 'Give accurate information, keep your password to yourself and tell us if someone uses your account. You are responsible for what is posted from your account. You can delete your account at any time in Settings.'],
-    ['4. What you post', 'You keep ownership of your recipes, photos and videos. You only give us a free, worldwide right to display them, adapt them to the app’s format and help people discover them in Doumouni (feed, search, sharing) while they are online. This right ends when you delete them, except for copies already shared by others.'],
-    ['5. Rules', 'Only post what belongs to you or what you have the right to use. Not allowed: copying someone else’s recipe, photo or video without permission, insults, harassment, hate, nudity, violence, scams, unsolicited advertising and anything illegal in Canada. A recipe must give exact quantities and real steps.'],
-    ['6. Ratings and comments', 'Ratings are about the recipe and the dish, never about the person. Comments stay respectful. You can block an account, choose who can message you and report content at any time.'],
-    ['7. Health, allergies and safety', 'Recipes are shared by members: they do not replace advice from a health professional. Diets and allergens are shown as a guide based on the ingredients; always check labels and ask the restaurant if you have an allergy. Follow hygiene and cooking rules. You cook at your own risk.'],
-    ['8. Restaurants and brands', 'Restaurant dishes and content paid for by a brand are marked “Sponsored”. A brand can never change a recipe’s quantities. Ads are kept separate from recipes and clearly marked. Restaurants and “Home cooking” cooks can show dishes for sale: Doumouni is only a showcase. Ordering, payment and delivery happen directly between them and the buyer, without Doumouni. Each seller is solely responsible for hygiene, allergens, prices and the permits required in their province.'],
-    ['9. Free recipes and tokens', 'All recipes are free. Tokens are only used to support creators: they have no cash value outside Doumouni, are not refundable (unless the law requires it) and cannot be resold. Prices are shown in Canadian dollars, plus applicable taxes (HST in New Brunswick). In the current version, tokens are simulated and no money is collected.'],
-    ['10. Content removal and suspension', 'We may remove content or suspend an account that breaks these rules or the law. When possible, we will tell you why and you can reply.'],
-    ['11. Copyright', 'If you think content copies your work, report it in the app (Settings → Support → Report a problem) with the link to the content and proof that you are the author. We follow Canada’s Copyright Act.'],
-    ['12. The service as is', 'We do our best for Doumouni to work well, but the app is provided as is: it may have errors or be interrupted. To the extent permitted by law, we are not liable for indirect damages linked to its use. Nothing in these terms removes the rights the law guarantees you as a consumer.'],
-    ['13. Changes', 'We may change these terms. If a change is important, we will let you know in the app before it applies. Continuing to use Doumouni after that means you accept it.'],
-    ['14. Governing law', 'These terms are governed by the laws of New Brunswick and the federal laws of Canada that apply there. If there is a disagreement, we first try to settle it amicably; otherwise the courts of New Brunswick have jurisdiction, unless the law of your province gives you the right to go before your own courts.'],
-    ['15. Contact us', 'For a question, a complaint or a request: Settings → Support → Report a problem. We answer as soon as possible.'],
-  ] },
-  es: { title: 'Condiciones de uso', date: 'Última actualización: 4 de diciembre de 2026', note: 'Modelo que debe revisar un abogado antes del lanzamiento público.', s: [
-    ['1. Quiénes somos', 'Doumouni es una aplicación de recetas gestionada desde Nuevo Brunswick, Canadá. Al crear una cuenta o usar la aplicación, aceptas estas condiciones. Si no las aceptas, no uses Doumouni.'],
-    ['2. Edad y control parental', 'Doumouni está abierto a todas las edades, para aprender a cocinar. Para un menor de 13 años, un padre, madre o tutor crea la cuenta o da su consentimiento, y elige un código de control parental: decide si el menor puede comentar y tener conversaciones. Antes de los 18 años (la mayoría de edad en Nuevo Brunswick), también hace falta el consentimiento de un padre para comprar fichas.'],
-    ['3. Tu cuenta', 'Da información correcta, guarda tu contraseña para ti y avísanos si alguien usa tu cuenta. Eres responsable de lo que se publica desde tu cuenta. Puedes eliminar tu cuenta en cualquier momento en Ajustes.'],
-    ['4. Lo que publicas', 'Sigues siendo propietario de tus recetas, fotos y vídeos. Solo nos das el derecho, gratuito y mundial, de mostrarlos, adaptarlos al formato de la aplicación y darlos a conocer en Doumouni (feed, búsqueda, compartir) mientras estén publicados. Este derecho termina cuando los eliminas, salvo las copias ya compartidas por otros.'],
-    ['5. Normas', 'Publica solo lo que es tuyo o lo que tienes derecho a usar. Prohibido: copiar la receta, la foto o el vídeo de otra persona sin permiso, los insultos, el acoso, el odio, la desnudez, la violencia, las estafas, la publicidad no solicitada y todo contenido ilegal en Canadá. Una receta debe dar cantidades precisas y pasos reales.'],
-    ['6. Notas y comentarios', 'Las notas valoran la receta y el plato, nunca a la persona. Los comentarios deben ser respetuosos. Puedes bloquear una cuenta, elegir quién puede escribirte e informar de un contenido en cualquier momento.'],
-    ['7. Salud, alergias y seguridad', 'Las recetas las comparten los miembros: no sustituyen el consejo de un profesional de la salud. Las dietas y alérgenos se indican como ayuda a partir de los ingredientes; revisa siempre las etiquetas y pregunta en el restaurante si tienes alergias. Respeta las normas de higiene y cocción. Cocinas bajo tu propia responsabilidad.'],
-    ['8. Restaurantes y marcas', 'Los platos de restaurantes y los contenidos pagados por una marca se indican con «Patrocinado». Una marca nunca puede cambiar las cantidades de una receta. Los anuncios están separados de las recetas y claramente indicados. Los restaurantes y los cocineros de «Cocina casera» pueden mostrar platos a la venta: Doumouni es solo un escaparate. El pedido, el pago y la entrega se hacen directamente entre ellos y el comprador, sin Doumouni. Cada vendedor es el único responsable de la higiene, los alérgenos, sus precios y los permisos exigidos en su provincia.'],
-    ['9. Recetas gratis y fichas', 'Todas las recetas son gratis. Las fichas solo sirven para apoyar a los creadores: no tienen valor en dinero fuera de Doumouni, no son reembolsables (salvo que la ley lo exija) y no se pueden revender. Los precios se muestran en dólares canadienses, más los impuestos aplicables (HST en Nuevo Brunswick). En la versión actual, las fichas son simuladas y no se cobra dinero.'],
-    ['10. Retirada de contenido y suspensión', 'Podemos retirar un contenido o suspender una cuenta que no respete estas normas o la ley. Cuando sea posible, te diremos por qué y podrás responder.'],
-    ['11. Derechos de autor', 'Si crees que un contenido copia tu trabajo, infórmalo en la aplicación (Ajustes → Ayuda → Informar de un problema) con el enlace del contenido y la prueba de que eres el autor. Seguimos la Ley de derechos de autor de Canadá.'],
-    ['12. El servicio tal cual', 'Hacemos lo posible para que Doumouni funcione bien, pero la aplicación se ofrece tal cual: puede tener errores o interrumpirse. Dentro de lo que permite la ley, no somos responsables de los daños indirectos relacionados con su uso. Nada en estas condiciones elimina los derechos que la ley te garantiza como consumidor.'],
-    ['13. Cambios', 'Podemos modificar estas condiciones. Si un cambio es importante, te avisaremos en la aplicación antes de que se aplique. Seguir usando Doumouni después significa que lo aceptas.'],
-    ['14. Ley aplicable', 'Estas condiciones se rigen por las leyes de Nuevo Brunswick y las leyes federales de Canadá aplicables. En caso de desacuerdo, primero intentamos llegar a un acuerdo amistoso; si no, son competentes los tribunales de Nuevo Brunswick, salvo que la ley de tu provincia te dé derecho a acudir a los tuyos.'],
-    ['15. Contacto', 'Para una pregunta, una queja o una solicitud: Ajustes → Ayuda → Informar de un problema. Respondemos lo antes posible.'],
-  ] },
-};
 export function termsView(v) {
   const T = TERMS[lang()] || TERMS.fr;
   v.innerHTML = `<div class="top">${back('#/parametres/aide')}<h1 data-notr>${T.title}</h1></div>
@@ -661,41 +609,6 @@ export function termsView(v) {
 const WHO = { all: 'Tout le monde', followers: 'Mes followers', nobody: 'Personne' };
 
 // ---- Règles de la communauté (cuisine uniquement) ----
-const RULES = {
-  fr: { title: 'Règles de la communauté', intro: 'Doumouni est réservé à la cuisine. Ces règles protègent tout le monde : les créateurs, les familles et l’application.', s: [
-    ['🍳 Seulement la cuisine', 'Recettes, plats, techniques, ingrédients, ustensiles et équipements de cuisine, restaurants. Tout autre contenu (politique, publicité sans lien avec la cuisine, contenus personnels sans rapport) est supprimé.'],
-    ['🎥 Vidéos et photos', 'Chaque vidéo accompagne une vraie recette, avec ses ingrédients et ses étapes. Une vidéo sans lien avec la recette est supprimée.'],
-    ['🔗 Liens', 'Les liens doivent mener vers de la cuisine : une recette, un ustensile, un restaurant. Les liens vers d’autres sujets, les arnaques et le spam sont interdits.'],
-    ['©️ Ton propre contenu', 'Publie seulement tes recettes, photos et vidéos, ou celles que tu as le droit d’utiliser. Copier le travail d’un autre créateur est interdit.'],
-    ['🤝 Respect', 'Pas d’insultes, de harcèlement, de haine, de moqueries sur l’origine, la religion ou le physique. Les notes portent sur la recette, jamais sur la personne.'],
-    ['⚠️ Sécurité', 'Pas de recette dangereuse, pas de conseil médical. Indique clairement les allergènes et les règles d’hygiène importantes.'],
-    ['🔞 Contenus interdits', 'Nudité, violence, drogues, armes, contenus illégaux au Canada : supprimés immédiatement.'],
-    ['🚫 Sanctions', 'Un contenu qui ne respecte pas ces règles est supprimé. En cas de récidive ou de faute grave, le compte peut être suspendu ou banni définitivement.'],
-    ['🚩 Signaler', 'Tu vois un contenu qui ne respecte pas ces règles ? Touche « Signaler » sur la recette, le commentaire ou le compte. Nous vérifions chaque signalement.'],
-  ] },
-  en: { title: 'Community rules', intro: 'Doumouni is for cooking only. These rules protect everyone: creators, families and the app.', s: [
-    ['🍳 Cooking only', 'Recipes, dishes, techniques, ingredients, kitchen tools and equipment, restaurants. Any other content (politics, ads unrelated to cooking, unrelated personal content) is removed.'],
-    ['🎥 Videos and photos', 'Every video goes with a real recipe, with its ingredients and steps. A video unrelated to the recipe is removed.'],
-    ['🔗 Links', 'Links must lead to cooking: a recipe, a kitchen tool, a restaurant. Links to other topics, scams and spam are forbidden.'],
-    ['©️ Your own content', 'Only post your own recipes, photos and videos, or ones you have the right to use. Copying another creator’s work is forbidden.'],
-    ['🤝 Respect', 'No insults, harassment, hate, or mockery about origin, religion or appearance. Ratings are about the recipe, never the person.'],
-    ['⚠️ Safety', 'No dangerous recipes, no medical advice. Clearly state allergens and important hygiene rules.'],
-    ['🔞 Forbidden content', 'Nudity, violence, drugs, weapons, content illegal in Canada: removed immediately.'],
-    ['🚫 Sanctions', 'Content that breaks these rules is removed. For repeated or serious breaches, the account may be suspended or permanently banned.'],
-    ['🚩 Report', 'See content that breaks these rules? Tap “Report” on the recipe, comment or account. We check every report.'],
-  ] },
-  es: { title: 'Normas de la comunidad', intro: 'Doumouni es solo para la cocina. Estas normas protegen a todos: los creadores, las familias y la aplicación.', s: [
-    ['🍳 Solo cocina', 'Recetas, platos, técnicas, ingredientes, utensilios y equipos de cocina, restaurantes. Cualquier otro contenido (política, publicidad sin relación con la cocina, contenido personal sin relación) se elimina.'],
-    ['🎥 Vídeos y fotos', 'Cada vídeo acompaña una receta real, con sus ingredientes y pasos. Un vídeo sin relación con la receta se elimina.'],
-    ['🔗 Enlaces', 'Los enlaces deben llevar a la cocina: una receta, un utensilio, un restaurante. Los enlaces a otros temas, las estafas y el spam están prohibidos.'],
-    ['©️ Tu propio contenido', 'Publica solo tus recetas, fotos y vídeos, o los que tienes derecho a usar. Copiar el trabajo de otro creador está prohibido.'],
-    ['🤝 Respeto', 'Sin insultos, acoso, odio ni burlas sobre el origen, la religión o el físico. Las notas valoran la receta, nunca a la persona.'],
-    ['⚠️ Seguridad', 'Sin recetas peligrosas ni consejos médicos. Indica claramente los alérgenos y las normas de higiene importantes.'],
-    ['🔞 Contenido prohibido', 'Desnudez, violencia, drogas, armas, contenido ilegal en Canadá: eliminado de inmediato.'],
-    ['🚫 Sanciones', 'Un contenido que no respeta estas normas se elimina. En caso de reincidencia o falta grave, la cuenta puede suspenderse o expulsarse definitivamente.'],
-    ['🚩 Informar', '¿Ves un contenido que no respeta estas normas? Toca «Informar» en la receta, el comentario o la cuenta. Revisamos cada aviso.'],
-  ] },
-};
 export function rulesView(v) {
   const T = RULES[lang()] || RULES.fr;
   v.innerHTML = `<div class="top">${back('#/parametres/aide')}<h1 data-notr>${T.title}</h1></div>
@@ -704,41 +617,6 @@ export function rulesView(v) {
 }
 
 // ---- Politique de confidentialité complète (LPRPDE, Nouveau-Brunswick ; partie Québec) ----
-const POLICY = {
-  fr: { title: 'Politique complète', s: [
-    ['Qui est responsable', 'Doumouni, exploité depuis le Nouveau-Brunswick (Canada), est responsable de tes renseignements personnels. Pour toute question : Paramètres → Aide → Signaler un problème.'],
-    ['Pourquoi nous les utilisons', 'Seulement pour faire marcher l’application : ton compte, tes recettes, tes favoris, tes messages, ta liste de courses et tes réglages. Jamais pour te vendre ou te profiler.'],
-    ['Ton consentement', 'En créant ton compte, tu acceptes cette politique ; la date et la version sont gardées. Tu peux retirer ton accord à tout moment en supprimant ton compte.'],
-    ['Partage', 'Nous ne vendons ni ne louons tes données. Quand l’application aura un serveur, elle utilisera des prestataires techniques (hébergement des comptes et des vidéos) liés par contrat à la même confidentialité.'],
-    ['Durée de conservation', 'Tes données sont gardées tant que ton compte existe. Quand tu le supprimes, elles sont effacées. L’historique des recettes vues peut s’effacer tout seul après 30 jours (Mes données).'],
-    ['Sécurité', 'Ton mot de passe n’est jamais gardé en clair. Tu peux verrouiller l’application avec un code. En cas d’incident grave, nous te préviendrons comme la loi l’exige.'],
-    ['Enfants', 'Un enfant de moins de 13 ans peut utiliser Doumouni avec l’accord d’un parent ou tuteur. Son compte est privé, et les commentaires et conversations sont fermés tant que le parent ne les ouvre pas avec son code. Nous ne demandons à l’enfant que le strict nécessaire.'],
-    ['Résidents du Québec', 'Tu as le droit d’accéder à tes renseignements, de les faire corriger, d’en obtenir une copie et de retirer ton consentement. Écris-nous par « Signaler un problème ». Tu peux aussi t’adresser à la Commission d’accès à l’information du Québec.'],
-    ['Changements', 'Si cette politique change de façon importante, l’application te le dira avant que le changement s’applique.'],
-  ] },
-  en: { title: 'Full policy', s: [
-    ['Who is responsible', 'Doumouni, operated from New Brunswick (Canada), is responsible for your personal information. For any question: Settings → Help → Report a problem.'],
-    ['Why we use it', 'Only to run the app: your account, recipes, favourites, messages, shopping list and settings. Never to sell to you or profile you.'],
-    ['Your consent', 'By creating your account you accept this policy; the date and version are kept. You can withdraw your consent at any time by deleting your account.'],
-    ['Sharing', 'We never sell or rent your data. Once the app has a server, it will use technical providers (account and video hosting) bound by contract to the same confidentiality.'],
-    ['Retention', 'Your data is kept while your account exists. When you delete it, it is erased. Your history of viewed recipes can erase itself after 30 days (My data).'],
-    ['Security', 'Your password is never stored in clear text. You can lock the app with a code. In case of a serious incident, we will notify you as the law requires.'],
-    ['Children', 'A child under 13 can use Doumouni with the consent of a parent or guardian. Their account is private, and comments and conversations stay closed until the parent opens them with their code. We only ask the child for what is strictly necessary.'],
-    ['Quebec residents', 'You have the right to access your information, have it corrected, get a copy and withdraw your consent. Write to us via “Report a problem”. You can also contact the Commission d’accès à l’information du Québec.'],
-    ['Changes', 'If this policy changes significantly, the app will tell you before the change applies.'],
-  ] },
-  es: { title: 'Política completa', s: [
-    ['Quién es responsable', 'Doumouni, gestionado desde Nuevo Brunswick (Canadá), es responsable de tus datos personales. Para cualquier pregunta: Ajustes → Ayuda → Informar de un problema.'],
-    ['Para qué los usamos', 'Solo para que la aplicación funcione: tu cuenta, tus recetas, tus favoritos, tus mensajes, tu lista de la compra y tus ajustes. Nunca para venderte nada ni crear un perfil tuyo.'],
-    ['Tu consentimiento', 'Al crear tu cuenta aceptas esta política; se guardan la fecha y la versión. Puedes retirar tu consentimiento en cualquier momento eliminando tu cuenta.'],
-    ['Compartir', 'Nunca vendemos ni alquilamos tus datos. Cuando la aplicación tenga servidor, usará proveedores técnicos (alojamiento de cuentas y vídeos) obligados por contrato a la misma confidencialidad.'],
-    ['Conservación', 'Tus datos se guardan mientras exista tu cuenta. Cuando la eliminas, se borran. El historial de recetas vistas puede borrarse solo después de 30 días (Mis datos).'],
-    ['Seguridad', 'Tu contraseña nunca se guarda en texto claro. Puedes bloquear la aplicación con un código. En caso de incidente grave, te avisaremos como exige la ley.'],
-    ['Menores', 'Un menor de 13 años puede usar Doumouni con el consentimiento de un padre, madre o tutor. Su cuenta es privada, y los comentarios y conversaciones permanecen cerrados hasta que el padre los abra con su código. Solo pedimos al menor lo estrictamente necesario.'],
-    ['Residentes de Quebec', 'Tienes derecho a acceder a tus datos, corregirlos, obtener una copia y retirar tu consentimiento. Escríbenos con «Informar de un problema». También puedes dirigirte a la Commission d’accès à l’information du Québec.'],
-    ['Cambios', 'Si esta política cambia de forma importante, la aplicación te avisará antes de que el cambio se aplique.'],
-  ] },
-};
 const policyHtml = () => { const P = POLICY[lang()] || POLICY.fr; return `<div class="section set-h">${icon('info', { size: 18 })}<h2 data-notr>${P.title}</h2></div><div class="card stack doc" data-notr>${P.s.map(([h, p]) => `<h3>${h}</h3><p>${p}</p>`).join('')}</div>`; };
 
 export function privacyView(v) {
@@ -747,7 +625,7 @@ export function privacyView(v) {
   const row = (ic, title, text) => `<div class="pv-row"><span class="set-ic">${icon(ic, { size: 18 })}</span><div class="grow"><b>${title}</b><p class="small muted">${text}</p></div></div>`;
   const who = (what, val) => `<div class="set-row set-pad"><span class="grow">${what}</span><b class="small">${val}</b></div>`;
   v.innerHTML = `<div class="top">${back('#/parametres/aide')}<h1>Confidentialité</h1></div>
-    <p class="muted small doc-note">Dernière mise à jour : 4 décembre 2026. Doumouni suit la loi fédérale canadienne sur la protection des renseignements personnels (LPRPDE).</p>
+    <p class="muted small doc-note">Dernière mise à jour : ${LEGAL_DATE.fr}. Doumouni suit la loi fédérale canadienne sur la protection des renseignements personnels (LPRPDE).</p>
 
     <div class="card pv-sum stack">
       ${row('phone', 'Tes données restent sur ton téléphone', 'Dans cette version, rien n’est envoyé à un serveur : ton compte, tes recettes, tes photos et tes messages sont gardés sur cet appareil.')}
@@ -763,7 +641,7 @@ export function privacyView(v) {
       ${who('Qui peut m’écrire', WHO[p.messages])}
       ${who('Qui peut me mentionner', WHO[p.mentions])}
       ${who('Comptes bloqués', S.blocked().length)}
-      ${link('href="#/parametres/interactions"', 'Modifier ces réglages')}
+      ${link('href="#/parametres/privacy"', 'Modifier ces réglages')}
     </div>` : ''}
 
     <div class="section set-h">${icon('disk', { size: 18 })}<h2>Ce que Doumouni garde</h2></div>
