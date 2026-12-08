@@ -1575,6 +1575,19 @@ const UI = {
   "⏹ Arrêter la lecture": "⏹ Stop reading",
   // Catalogue par rayon (2026-12-04)
   "Dernière mise à jour : 8 décembre 2026. Doumouni suit la loi fédérale canadienne sur la protection des renseignements personnels (LPRPDE).": "Last updated: December 8, 2026. Doumouni follows Canada’s federal privacy law (PIPEDA).",
+  // Catalogue par rayon (2026-12-04)
+  "👤 Membre": "👤 Member",
+  "👤 Membre créateur": "👤 Creator member",
+  "Informations du compte": "Account information",
+  "Adresse courriel": "Email address",
+  "Type de profil": "Profile type",
+  "Membre depuis": "Member since",
+  "Tu peux changer de type de profil dans « Modifier mon profil ».": "You can change your profile type in “Edit my profile”.",
+  "Crée ton profil de créateur pour publier des recettes, ou présenter ton restaurant ou ta cuisine maison.": "Create your creator profile to post recipes, or to present your restaurant or home cooking.",
+  "Choisis-en un long, que tu n’utilises nulle part ailleurs": "Pick a long one you don’t use anywhere else",
+  "Tes données restent sur ce téléphone": "Your data stays on this phone",
+  "Une copie de tout ce que tu as dans Doumouni": "A copy of everything you have in Doumouni",
+  "Définitif : ton compte, tes recettes et tes messages sont effacés": "Permanent: your account, recipes and messages are erased",
 };
 
 // Contenu des exemples : créateurs, marques, recettes, avis.
@@ -1924,6 +1937,7 @@ export const PATTERNS = [
   [/^(\d[\d ]*) (FCFA|₦)$/, (a, c) => `${a.replace(/ /g, ',')} ${c}`],
   [/^Trop d’essais\. Réessaie dans (\d+) secondes\.$/, 'Too many tries. Try again in $1 seconds.'],
   [/^Trop d’essais\. Réessaie dans (\d+) s\.$/, 'Too many tries. Try again in $1 s.'],
+  [/^Tu pourras changer de type de profil dans (d+) jours?.$/, (n) => `You can change your profile type in ${n} ${Number(n) === 1 ? 'day' : 'days'}.`],
   // Dernier recours : « A · B » où chaque morceau est connu
   [/^(.+) · (.+)$/, (a, b) => (EN[a] || EN[b] ? `${tr(a)} · ${tr(b)}` : null)],
 ];

@@ -181,23 +181,45 @@ export function settingsView(v, zone, params = {}) {
       const a = S.account();
       if (!a) return `<div class="card set list">${link('href="#/compte"', 'Créer un compte')}${link('href="#/compte?mode=login"', 'Se connecter')}</div>`;
       const me = S.get().profile ? S.creator(a.id) : null;
+      const prof = S.get().profile;
+      const eat = me ? S.eateryOf(me) : null;
+      const type = eat ? `${eat.icon} ${eat.label}` : (prof ? '👤 Membre créateur' : '👤 Membre');
+      const since = a.created ? new Date(a.created).toLocaleDateString(loc(), { month: 'long', year: 'numeric' }) : '';
+      const wait = prof ? S.kindChangeWait() : 0;
+      const row = (k, v, notr) => `<div class="set-row set-pad"><span class="grow">${k}</span><b class="small" ${notr ? "data-notr" : ""}>${v}</b></div>`;
       return `
-      <div class="card set-idcard">
-        <img src="${me ? me.avatar : avatar(a.name, '#7a6d64')}" alt="">
-        <div class="grow" style="min-width:0"><b data-notr>${esc(me ? me.name : a.name)}</b><span class="small muted" data-notr>${esc(a.email)}</span></div>
+      <div class="card ac-card" style="--pc:${(prof && prof.color) || '#7a6d64'}">
+        <span class="ac-band"></span>
+        <img class="ac-av" src="${me ? me.avatar : avatar(a.name, '#7a6d64')}" alt="">
+        <b class="ac-name" data-notr>${esc(me ? me.name : a.name)}</b>
+        ${prof?.handle ? `<span class="ac-handle" data-notr>${esc(prof.handle)}</span>` : ''}
+        <span class="ac-type ${eat ? 'eat-' + eat.id : ''}">${type}</span>
+        <div class="ac-actions">
+          <button class="btn sm" id="profile">${icon('edit', { size: 16 })}<span>${prof ? 'Modifier mon profil' : 'Créer mon profil'}</span></button>
+          ${me ? `<a class="btn ghost sm" href="#/c/${esc(a.id)}">${icon('user', { size: 16 })}<span>Ma page</span></a>` : ''}
+        </div>
       </div>
-      ${head('user', 'Mon profil')}
+      ${prof ? '' : `<p class="small muted set-note">Crée ton profil de créateur pour publier des recettes, ou présenter ton restaurant ou ta cuisine maison.</p>`}
+
+      ${head('info', 'Informations du compte')}
       <div class="card set list">
-        ${link('id="profile"', S.get().profile ? 'Modifier mon profil' : 'Créer mon profil de créateur')}
-        ${me ? link(`href="#/c/${esc(a.id)}"`, 'Voir ma page publique') : ''}
+        ${row('Adresse courriel', esc(a.email), true)}
+        ${row('Type de profil', type)}
+        ${since ? row('Membre depuis', since, true) : ''}
+        ${prof ? `<div class="set-row set-pad"><span class="grow small muted">${wait ? `Tu pourras changer de type de profil dans ${wait} jour${wait > 1 ? 's' : ''}.` : 'Tu peux changer de type de profil dans « Modifier mon profil ».'}</span></div>` : ''}
       </div>
+
       ${head('lock', 'Sécurité')}
       <div class="card set list">
-        ${link('id="pw"', 'Changer le mot de passe')}
-        ${link('id="logout"', 'Se déconnecter')}
+        ${link('id="pw"', 'Changer le mot de passe<span class="small muted set-sub">Choisis-en un long, que tu n’utilises nulle part ailleurs</span>')}
+        ${link('href="#/parametres/privacy?f=' + encodeURIComponent('Verrouiller l’appli avec un code') + '"', 'Verrouiller l’appli avec un code<span class="small muted set-sub">' + (settings().pin ? 'Activé' : 'Désactivé') + '</span>')}
+        ${link('id="logout"', 'Se déconnecter<span class="small muted set-sub">Tes données restent sur ce téléphone</span>')}
       </div>
-      <div class="card set list" style="margin-top:18px">
-        ${link('id="delacc"', 'Supprimer mon compte', 'danger')}
+
+      ${head('disk', 'Mes données')}
+      <div class="card set list">
+        ${link('href="#/parametres/data"', 'Télécharger mes données<span class="small muted set-sub">Une copie de tout ce que tu as dans Doumouni</span>')}
+        ${link('id="delacc"', 'Supprimer mon compte<span class="small muted set-sub">Définitif : ton compte, tes recettes et tes messages sont effacés</span>', 'danger')}
       </div>`;
     },
 

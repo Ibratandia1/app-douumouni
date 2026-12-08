@@ -1965,6 +1965,18 @@ export const EN = {
   "🔊 Écouter à voix haute": "🔊 Escuchar en voz alta",
   "⏹ Arrêter la lecture": "⏹ Detener la lectura",
   "Dernière mise à jour : 8 décembre 2026. Doumouni suit la loi fédérale canadienne sur la protection des renseignements personnels (LPRPDE).": "Última actualización: 8 de diciembre de 2026. Doumouni sigue la ley federal canadiense de protección de datos personales (PIPEDA).",
+  "👤 Membre": "👤 Miembro",
+  "👤 Membre créateur": "👤 Miembro creador",
+  "Informations du compte": "Información de la cuenta",
+  "Adresse courriel": "Correo electrónico",
+  "Type de profil": "Tipo de perfil",
+  "Membre depuis": "Miembro desde",
+  "Tu peux changer de type de profil dans « Modifier mon profil ».": "Puedes cambiar el tipo de perfil en «Editar mi perfil».",
+  "Crée ton profil de créateur pour publier des recettes, ou présenter ton restaurant ou ta cuisine maison.": "Crea tu perfil de creador para publicar recetas, o presentar tu restaurante o tu cocina casera.",
+  "Choisis-en un long, que tu n’utilises nulle part ailleurs": "Elige una larga que no uses en ningún otro sitio",
+  "Tes données restent sur ce téléphone": "Tus datos se quedan en este teléfono",
+  "Une copie de tout ce que tu as dans Doumouni": "Una copia de todo lo que tienes en Doumouni",
+  "Définitif : ton compte, tes recettes et tes messages sont effacés": "Definitivo: se borran tu cuenta, tus recetas y tus mensajes",
 };
 
 
@@ -2185,6 +2197,7 @@ export const PATTERNS = [
   [/^\(facultatif, en (.+)\)$/, '(opcional, en $1)'],
   [/^Trop d’essais\. Réessaie dans (\d+) secondes\.$/, 'Demasiados intentos. Vuelve a intentarlo en $1 segundos.'],
   [/^Trop d’essais\. Réessaie dans (\d+) s\.$/, 'Demasiados intentos. Vuelve a intentarlo en $1 s.'],
+  [/^Tu pourras changer de type de profil dans (d+) jours?.$/, (n) => `Podrás cambiar el tipo de perfil dentro de ${n} ${Number(n) === 1 ? 'día' : 'días'}.`],
   // Dernier recours : « A · B » où chaque morceau est connu
   [/^(.+) · (.+)$/, (a, b) => (EN[a] || EN[b] ? `${tr(a)} · ${tr(b)}` : null)],
 ];
