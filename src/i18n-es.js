@@ -1955,6 +1955,15 @@ export const EN = {
   "Aucun mouvement pour l’instant. Tes achats et tes cadeaux apparaîtront ici.": "Aún no hay movimientos. Tus compras y regalos aparecerán aquí.",
   "Couleur de ta page": "Color de tu página",
   "Elle colore le haut de ta page et ton rond de profil.": "Colorea la parte superior de tu página y el círculo de tu perfil.",
+  "Photo et couleur de ta page": "Foto y color de tu página",
+  "Ajouter une photo": "Añadir una foto",
+  "Changer la photo": "Cambiar la foto",
+  "Retirer la photo": "Quitar la foto",
+  "Ta photo ou ton logo. Sans photo, ton rond affiche tes initiales sur la couleur choisie.": "Tu foto o tu logo. Sin foto, tu círculo muestra tus iniciales sobre el color elegido.",
+  "Ce fichier n’est pas une image.": "Este archivo no es una imagen.",
+  "Photo trop petite : choisis une image plus grande.": "Foto demasiado pequeña: elige una imagen más grande.",
+  "🔊 Écouter à voix haute": "🔊 Escuchar en voz alta",
+  "⏹ Arrêter la lecture": "⏹ Detener la lectura",
 };
 
 

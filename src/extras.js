@@ -16,6 +16,26 @@ export async function cookMode(r, servings, start = 0, onChange) {
   let timer = null;
   let peek = false; // ingrédients affichés au-dessus de l'étape (bouton panier en haut)
   let wake = null;
+  // Lecture à voix haute : une fois lancée, chaque nouvelle étape est lue jusqu'à ce qu'on touche « Arrêter »
+  const SAY = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  let voice = false;
+  const sayText = () => {
+    const p = pages[i];
+    if (p.ings) return [t('Prépare tes ingrédients'), ...r.ingredients.map((g) => `${t(formatQty(g.qty, g.unit, k))} ${t(g.name)}`)].join('. ');
+    return [`${t(`Étape ${p.n} sur ${r.steps.length}`)}`, p.title ? t(p.title) : '', t(p.text)].filter(Boolean).join('. ');
+  };
+  const speak = () => {
+    if (!SAY) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(sayText());
+    const want = { fr: 'fr-FR', en: 'en-US', es: 'es-ES' }[lang()] || 'fr-FR';
+    u.lang = want;
+    const v = speechSynthesis.getVoices().find((x) => x.lang?.replace('_', '-').startsWith(want.slice(0, 2)));
+    if (v) u.voice = v;
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  };
+  const hush = () => { if (SAY) speechSynthesis.cancel(); };
   try { wake = await navigator.wakeLock?.request('screen'); } catch { /* pas grave */ }
 
   const el = document.createElement('div');
@@ -54,12 +74,14 @@ export async function cookMode(r, servings, start = 0, onChange) {
                <div class="chips wrap">${[1, 3, 5, 10, 15, 20, 30, 45, 60].map((m) => `<button class="chip" data-timer="${m}">${m} min</button>`).join('')}</div>
              </details>`}
         <div id="tleft" class="center" style="font-size:2rem;font-weight:800;margin-top:10px"></div>
+        ${SAY ? `<button class="btn ghost block cook-say ${voice ? 'on' : ''}" data-say aria-pressed="${voice}">${voice ? '⏹ Arrêter la lecture' : '🔊 Écouter à voix haute'}</button>` : ''}
       </div>
       <div class="cook-nav">
         <button class="btn ghost" data-prev ${i === 0 ? 'disabled' : ''}>← Précédent</button>
         ${i < pages.length - 1 ? `<button class="btn" data-next>${p.ings ? 'C’est parti →' : 'Étape faite →'}</button>` : '<button class="btn" data-end>🎉 Terminé</button>'}
       </div>`;
     tick();
+    if (voice) speak();
   };
 
   let end = 0;
@@ -92,6 +114,8 @@ export async function cookMode(r, servings, start = 0, onChange) {
   };
   const close = () => {
     clearInterval(timer);
+    voice = false;
+    hush();
     wake?.release?.().catch(() => {});
     document.removeEventListener('keydown', onKey);
     document.body.style.overflow = '';
@@ -117,6 +141,7 @@ export async function cookMode(r, servings, start = 0, onChange) {
     else if (b.dataset.page !== undefined) { i = +b.dataset.page; draw(); el.querySelector('.cook-body').scrollTop = 0; }
     else if (b.hasAttribute('data-prev')) go(-1);
     else if (b.dataset.timer) startTimer(+b.dataset.timer);
+    else if (b.hasAttribute('data-say')) { voice = !voice; if (voice) { speak(); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); b.textContent = t('⏹ Arrêter la lecture'); } else { hush(); b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); b.textContent = t('🔊 Écouter à voix haute'); } }
   });
   let x0 = null;
   el.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });

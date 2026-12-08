@@ -218,6 +218,26 @@ export function meView(v, _, params = {}) {
 }
 
 // Couleurs de page proposées (douces, lisibles avec du texte blanc)
+/** Photo de profil : recadrée au centre en carré de 320 px, en JPEG léger (environ 20 à 40 Ko). */
+function squarePhoto(file) {
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) return reject(new Error('Ce fichier n’est pas une image.'));
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const s = Math.min(img.naturalWidth, img.naturalHeight);
+      if (s < 120) return reject(new Error('Photo trop petite : choisis une image plus grande.'));
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = 320;
+      cv.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 320, 320);
+      resolve(cv.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Impossible de lire cette image.')); };
+    img.src = url;
+  });
+}
+
 const COLORS = ['#c0674f', '#b07a3c', '#4f9a76', '#4f9aa6', '#5f84c4', '#8a6bb5', '#c25b84', '#6b6f78'];
 export function profileSheet(after) {
   if (!needAccount('Crée un compte pour avoir ton profil de créateur et publier tes recettes.')) return;
@@ -257,13 +277,29 @@ export function profileSheet(after) {
         <div class="field r-only" ${me.kind === 'homecook' ? 'hidden' : ''}><label for="pph">Téléphone (facultatif)</label><input class="in" id="pph" name="phone" type="tel" maxlength="20" value="${esc(me.phone || '')}"></div>
       </div>
       <div class="field"><label for="pb">Présentation</label><textarea class="in" id="pb" name="bio" maxlength="240" placeholder="Ta cuisine en quelques mots">${esc(me.bio || '')}</textarea></div>
-      ${(() => { const cur = me.color || COLORS[0]; const list = COLORS.includes(cur) ? COLORS : [cur, ...COLORS]; return `<div class="field"><span class="lbl">Couleur de ta page</span>
-        <span class="hint">Elle colore le haut de ta page et ton rond de profil.</span>
-        <div class="pc-prev" id="pcprev" style="--pc:${cur}"><span class="pc-band"></span><img id="pcav" src="${avatar(me.name || 'Moi', cur)}" alt=""></div>
+      ${(() => { const cur = me.color || COLORS[0]; const list = COLORS.includes(cur) ? COLORS : [cur, ...COLORS]; return `<div class="field"><span class="lbl">Photo et couleur de ta page</span>
+        <div class="pc-prev" id="pcprev" style="--pc:${cur}"><span class="pc-band"></span><img id="pcav" src="${me.photo || avatar(me.name || 'Moi', cur)}" alt=""></div>
+        <div class="pc-photo">
+          <label class="btn ghost sm" for="pcfile">${icon('camera', { size: 18 })}<span id="pcpick">${me.photo ? 'Changer la photo' : 'Ajouter une photo'}</span></label>
+          <input type="file" id="pcfile" accept="image/*" hidden>
+          <button type="button" class="linkbtn small" id="pcdel" ${me.photo ? '' : 'hidden'}>Retirer la photo</button>
+        </div>
+        <span class="hint">Ta photo ou ton logo. Sans photo, ton rond affiche tes initiales sur la couleur choisie.</span>
         <div class="pc-sw" role="radiogroup" aria-label="Couleur de ta page">${list.map((c) => `<label class="pc-dot" style="--pc:${c}"><input type="radio" name="color" value="${c}" ${c === cur ? 'checked' : ''} aria-label="${c}"><span></span></label>`).join('')}</div></div>`; })()}
       <div class="two"><button type="button" class="btn ghost" data-close>Annuler</button><button class="btn">Enregistrer</button></div>
     </form>`);
-  const paintPrev = () => { const c = m.querySelector('input[name="color"]:checked')?.value || COLORS[0]; const n = m.querySelector('[name="name"]')?.value.trim() || me.name || 'Moi'; m.querySelector('#pcprev')?.style.setProperty('--pc', c); const av = m.querySelector('#pcav'); if (av) av.src = avatar(n, c); };
+  let photo = me.photo || ''; // photo de profil (image carrée, gardée dans le profil)
+  const paintPrev = () => { const c = m.querySelector('input[name="color"]:checked')?.value || COLORS[0]; const n = m.querySelector('[name="name"]')?.value.trim() || me.name || 'Moi'; m.querySelector('#pcprev')?.style.setProperty('--pc', c); const av = m.querySelector('#pcav'); if (av) av.src = photo || avatar(n, c); };
+  m.querySelector('#pcfile')?.addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    if (!f) return;
+    try { photo = await squarePhoto(f); } catch (err) { toast(t(err.message)); return; }
+    m.querySelector('#pcpick').textContent = t('Changer la photo');
+    m.querySelector('#pcdel').hidden = false;
+    paintPrev();
+  });
+  m.querySelector('#pcdel')?.addEventListener('click', (e) => { photo = ''; e.currentTarget.hidden = true; m.querySelector('#pcpick').textContent = t('Ajouter une photo'); paintPrev(); });
   m.querySelectorAll('input[name="color"]').forEach((i) => i.addEventListener('change', paintPrev));
   m.querySelector('[name="name"]')?.addEventListener('input', paintPrev);
   let kind = S.eateryOf(me) ? me.kind : 'cook';
@@ -302,7 +338,7 @@ export function profileSheet(after) {
     const handle = '@' + S.norm(name).replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '');
     const color = fd.get('color') || COLORS[0];
     const resto = kind !== 'cook' ? { address: fd.get('address').trim(), hours: fd.get('hours').trim(), phone: kind === 'homecook' ? '' : fd.get('phone').trim(), payments: [...payments], services: kind === 'homecook' ? [] : [...services], schedule: readSched(m), currency: fd.get('currency') || 'EUR', hours: '', delivery: kind === 'homecook' ? delivery : '', permitOk: kind === 'homecook' ? new Date().toISOString() : '', lat: pos?.lat ?? me.lat ?? null, lng: pos?.lng ?? me.lng ?? null } : { address: '', hours: '', phone: '', lat: null, lng: null };
-    S.setProfile({ name, city: fd.get('city').trim(), bio: fd.get('bio').trim(), color, handle, avatar: avatar(name, color), kind, ...resto });
+    S.setProfile({ name, city: fd.get('city').trim(), bio: fd.get('bio').trim(), color, handle, photo, avatar: photo || avatar(name, color), kind, ...resto });
     closeModal();
     toast('Profil enregistré');
     if (after) after();

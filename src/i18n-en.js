@@ -1563,6 +1563,16 @@ const UI = {
   // Catalogue par rayon (2026-12-04)
   "Couleur de ta page": "Your page colour",
   "Elle colore le haut de ta page et ton rond de profil.": "It colours the top of your page and your profile picture circle.",
+  // Catalogue par rayon (2026-12-04)
+  "Photo et couleur de ta page": "Photo and colour of your page",
+  "Ajouter une photo": "Add a photo",
+  "Changer la photo": "Change photo",
+  "Retirer la photo": "Remove photo",
+  "Ta photo ou ton logo. Sans photo, ton rond affiche tes initiales sur la couleur choisie.": "Your photo or logo. Without a photo, your circle shows your initials on the colour you pick.",
+  "Ce fichier n’est pas une image.": "This file isn’t an image.",
+  "Photo trop petite : choisis une image plus grande.": "Photo too small: pick a bigger image.",
+  "🔊 Écouter à voix haute": "🔊 Read aloud",
+  "⏹ Arrêter la lecture": "⏹ Stop reading",
 };
 
 // Contenu des exemples : créateurs, marques, recettes, avis.
